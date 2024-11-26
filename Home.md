@@ -1,1 +1,3 @@
-Welcome to the sco_2024 wiki!
+Welcome to the Spatial Computing Cookbook - 2024.
+
+Please submit your recipes until January 26th, 2025
