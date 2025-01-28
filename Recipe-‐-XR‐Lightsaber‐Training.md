@@ -273,7 +273,7 @@ public class GameManager : MonoBehaviour
 }
 ```
 
-### `Instance()`
+#### `Instance()`
 ```csharp
    public static GameManager Instance()
    {
@@ -284,7 +284,7 @@ public class GameManager : MonoBehaviour
 
 ---
 
-### `Awake()`
+#### `Awake()`
 ```csharp
 
    void Awake()
@@ -301,7 +301,7 @@ public class GameManager : MonoBehaviour
 
 ---
 
-### `Start()`
+#### `Start()`
 ```csharp
    void Start()
    {
@@ -314,7 +314,7 @@ public class GameManager : MonoBehaviour
 - Subscribes _OnGameStart() and _OnGameStop() methods to the respective events.
 - Initializes lifes to the value of initialLifes.
 
-### `Update()`
+#### `Update()`
 ```csharp
    void Update()
    {
@@ -331,7 +331,7 @@ public class GameManager : MonoBehaviour
 
 ---
 
-### `StartGame(), StopGame() and GameStarted()`
+#### `StartGame(), StopGame() and GameStarted()`
 ```csharp
    public void StartGame()
    {
@@ -352,7 +352,7 @@ public class GameManager : MonoBehaviour
 
 ---
 
-### `ProjectileParried()`
+#### `ProjectileParried()`
 ```csharp
    public void ProjectileParried()
    {
@@ -366,7 +366,7 @@ public class GameManager : MonoBehaviour
 
 --- 
 
-### `PlayerHit()`
+#### `PlayerHit()`
 ```csharp
    public void PlayerHit()
    {
@@ -385,7 +385,7 @@ public class GameManager : MonoBehaviour
 ---
 
 
-### `_OnGameStart()`
+#### `_OnGameStart()`
 ```csharp
    private void _OnGameStart()
    {
@@ -409,7 +409,7 @@ public class GameManager : MonoBehaviour
 
 ---
 
-### `_OnGameStop()`
+#### `_OnGameStop()`
 ```csharp
    private void _OnGameStop()
    {
@@ -425,9 +425,39 @@ public class GameManager : MonoBehaviour
   - Plays the normal ambience music.
   - Deactivates drones.
 
+In the end, the script with all its assignments should look like this:
+
+<img src="https://github.com/user-attachments/assets/b7972921-2868-4f00-9451-6b463374b578" width="500"> 
+
+### Creating the Player Hit Event script
+In order to track if a player was hit by an object (eg. **LaserProjectile**), we need to create a small script and assign it to the
+**OVRPlayerController**, where a **CharacterController** is assigned.
+
+The code in the script itself is very small and understandable:
+
+```csharp
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class PlayerHitEvent : MonoBehaviour
+{
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.collider.gameObject.tag == "Laser")
+            GameManager.Instance().PlayerHit();
+    
+    }
+}
+```
+
+We call our **GameManager's** *PlayerHit()* function whenever an object with the tag **Laser** collides with the player. 
+
 #### Creating the Game Music Object
 In the scene, create an empty gameobject called **GameMusic** and attach an **AudioSource** component to it. This will be our
-**AudioSource** that plays background music during and after a game round. Adjust the settings to your liking!
+**AudioSource** that plays background music during and after a game round. Add the initial music, into the **audio Resource** field and 
+adjust the settings to your liking!
 
 ## Creating a Laser Projectile
 Under **Assets > VolumetricLines > BuiltInRenderPipeline > Prefabs** you should have a bunch of Prefabs representing different 
@@ -497,7 +527,7 @@ The `Projectile` script handles:
 ```
 ---
 
-### `Awake()`
+#### `Awake()`
 ```csharp
 private void Awake()
 {
@@ -507,7 +537,7 @@ private void Awake()
 ```
 
 --- 
-### `Update()`
+#### `Update()`
 ```csharp
 private void Update()
 {
@@ -542,7 +572,7 @@ private void Update()
 }
 ```
 
-### Updates the projectile's behavior every frame.
+#### Updates the projectile's behavior every frame.
  - Debug Mode:
    - If debugRotation is enabled, the projectile continuously updates its target. This is useful for testing and debugging rotation behavior.
 
@@ -553,7 +583,7 @@ private void Update()
 
 --- 
 
-### `FixedUpdate()`
+#### `FixedUpdate()`
 ```csharp
 private void FixedUpdate()
 {
@@ -564,11 +594,11 @@ private void FixedUpdate()
     }
 }
 ```
-### Purpose: 
+#### Purpose: 
   - Ensures the Rigidbody consistently uses the stored velocity for physics updates.
 
 --- 
-### `ShootProjectile()`
+#### `ShootProjectile()`
 ```csharp
 public void ShootProjectile(GameObject shooter, GameObject target, Vector3 velocity)
 {
@@ -601,7 +631,7 @@ Lifetime Management:
 The projectile is destroyed after 10 seconds to optimize memory usage.
 
 --- 
-### `ChangeTarget()`
+#### `ChangeTarget()`
 ```csharp
 public void ChangeTarget(GameObject newTarget)
 {
@@ -611,7 +641,7 @@ public void ChangeTarget(GameObject newTarget)
 - Updates the projectile's target (useful for retargeting during gameplay).
 
 --- 
-### `SetReflected()`
+#### `SetReflected()`
 ```csharp
 public void SetReflected(Vector3 newVelocity, bool reflected)
 {
@@ -623,7 +653,7 @@ public void SetReflected(Vector3 newVelocity, bool reflected)
 - Marks the projectile as reflected and assigns a new velocity.
 
 --- 
-### `OnCollisionEnter()`
+#### `OnCollisionEnter()`
 ```csharp
 private void OnCollisionEnter(Collision collision)
 {
@@ -650,7 +680,7 @@ private void OnCollisionEnter(Collision collision)
    - Calls Reflect() when hitting a lightsaber.
 
 --- 
-### `Reflect()`
+#### `Reflect()`
 ```csharp
     public void Reflect(Collision bladeCollision)
     {
@@ -696,7 +726,7 @@ private void OnCollisionEnter(Collision collision)
    - Adjusts the rotation and velocity based on the reflection.
 
 --- 
-### `PlayRandomDeflectionSound()`
+#### `PlayRandomDeflectionSound()`
 ```csharp
 private void PlayRandomDeflectionSound(AudioSource deflectionAudioSource)
 {
@@ -707,7 +737,7 @@ private void PlayRandomDeflectionSound(AudioSource deflectionAudioSource)
 - Plays a random sound effect when the projectile is reflected.
 
 --- 
-### `InstantiateSpark()`
+#### `InstantiateSpark()`
 ```csharp
 private void InstantiateSpark(ContactPoint contact)
 {
@@ -752,7 +782,7 @@ private void InstantiateSpark(ContactPoint contact)
    - The spark effect is destroyed after its longest particle duration to optimize memory usage.
 
 --- 
-### `InstantiateDecal()`
+#### `InstantiateDecal()`
 ```csharp
 private void InstantiateDecal(ContactPoint contact)
 {
@@ -801,7 +831,7 @@ and only then the **Reflect** function is called to parry the laser!
 
 With everything in place the complete **Projectile** should look like this:
 
-[Pic of final projectile]
+<img src="https://github.com/user-attachments/assets/60f3debe-3015-4d88-b610-26b5de307d7d" width="500"> 
 
 ## Creating a Lightsaber
  ###  Major Adjustments
@@ -866,6 +896,10 @@ With everything in place the complete **Projectile** should look like this:
       - **Kinematic While Selected** to **True**
       - **Throw When Unselected** to **True**
  17. Assign to the **[BuildingBlock] DistanceHandGrab** the **ObjectGrabbedEventSender** that will be created and discussed in the next step.
+
+The object hierarchy of the lightsaber prefab should look like this:
+
+<img src="https://github.com/user-attachments/assets/08caca15-7d76-440f-aab4-936445c6ae2d" width="500"> 
 
 ---
  ###  Creating an **ObjectGrabbedEventSender** Script
@@ -1309,6 +1343,10 @@ These is a summary of the changes compared to the initial version of the script:
    - CheckState(): This function used to check the state of the blade was replaced by the more efficient UpdateBladeState().
    - UpdateLaserLength(): The old script had logic for updating the laser's length based on some parameters, which is no longer 
      necessary in the current version.
+
+This is how the final **LaserSword** script looks like with all of its assignments:
+
+<img src="https://github.com/user-attachments/assets/c1ac00c5-4eda-4cad-ac6d-be73d898cafb" width="500">
 
 ---
 
@@ -2011,6 +2049,11 @@ We need an enemy that shoots instances of our **Laser Prefab** at us. This can b
 If everything was implemented and assigned correctly, you should have a working drone that has two flight modes, 
 shoots lasers at different speeds and intervals and modulates its flying sound based on its velocity!
 
+The final **TrainingDrone** script and all of its assignments should look like this:
+
+<img src="https://github.com/user-attachments/assets/fcbb8cc4-80d7-4550-a8ae-0b13f732931a" width="300">
+<img src="https://github.com/user-attachments/assets/06c4e007-9a27-499d-a792-0b53af2137f2" width="450">
+
 ### Creating Object Position Lock-On Script
 We need to create a small utility script that will be necessary for improved drone targeting. Create and attach a new script called
 **ObjectPositionLockOn** onto the **OVRCameraController's** *PlayerTarget* object. 
@@ -2073,10 +2116,18 @@ This is a very handy and generic script useful to dynamically and easily restric
   - This will ensure that the object on the X- and Z-axis doesnt move around, with the exception of the Y-axis to which it alters its height
    based on the user's headset height.
 
+It should look like this:
+
+<img src="https://github.com/user-attachments/assets/c569a72c-6d1c-4dde-85d8-37f3342158e9" width="500">
+
 ## Creating Miscellenous Objects
  ### Space Station Environment
   The packages **Sci-Fi Styled Modular Pack** has an amazing prebuilt space station on a dessert planet.
   This or a different environment of your liking can be used for the VR scene for your lightsaber training.
+
+  Visual example of the dessert planet scene:
+
+<img src="https://github.com/user-attachments/assets/aed38165-ea42-4344-bfdd-2be16f257548" width="800">
 
   #### Console
    A simple console mesh object is necessary, where we will display the **Drone Activation Status**, **Number of Parried Lasers Projectiles** and
@@ -2085,9 +2136,9 @@ This is a very handy and generic script useful to dynamically and easily restric
    You can position and scale it up or down however you like!
 
    **UI**
-
    **Buttons**
-   The console house four different buttons:
+
+  The console house four different buttons:
    - A red one, starting a round of lightsaber training with the drone being in orbit mode
    - A yellow one, that starts a game with the drone being in arc mode
    - An orange one, that starts a game with the drone being in orbit mode and more difficult settings applied to it
@@ -2125,6 +2176,7 @@ This is a very handy and generic script useful to dynamically and easily restric
    ```
    
    **Console Moving Up and Down or Disappear**
+
    During gameplay, the console could yield as an obstacle for the **Laser Projectiles**. A solution would be to create a script
    and subscribe to the **GameManager's** **OnGameStart** and **OnGameEnd** events and temporarily, en- or disable the console object during gameplay.
 
@@ -2132,6 +2184,10 @@ This is a very handy and generic script useful to dynamically and easily restric
 
    Make sure to try out different solutions however it fits you best!
  
+   The final **Console** object should look similiar like this:
+
+<img src="https://github.com/user-attachments/assets/31bc53d1-2e1c-4db4-bd7c-cf1782894f40" width="300">
+
 ## Unity XR Scene Setup
 Create a new scene and name it **Lightsaber_Training_AR**. This is where the lightsaber training in AR is done!
 
@@ -2214,7 +2270,11 @@ The packages with audio and environmental assets were:
    - **Sherbbs Particle Collection** (Sparks Particles)
    - **VolumetricLines** (Laser Projectile and Lightsaber)
 
-# Results
-With everything implemented and assigned correctly you should have a VR and AR scene which is where you can perform your lightsaber training respectively and
-switch between them by the push of a button on the digital console!
+# Overall Results
+With everything implemented and assigned correctly you should have a VR and AR scene which is where you can perform your lightsaber training respectively and switch between them by the push of a button on the digital console!
+
+
+https://github.com/user-attachments/assets/abed177e-e63f-4dbd-beac-cbf7c6cedd5b
+
+https://github.com/user-attachments/assets/742a0e1d-a8fe-4cbb-bb53-aae97a3aea62
 
