@@ -5,7 +5,7 @@
 Download the Oculus software from the official site:  
 https://www.meta.com/at/en/quest/setup/
 
-![1](https://github.com/user-attachments/assets/dffa027b-4d9a-49f1-9621-79c8f989a312)
+<img src="https://github.com/user-attachments/assets/dffa027b-4d9a-49f1-9621-79c8f989a312" width="500">
 
 1. If you don't have an account, create one; otherwise, log in.
 2. Connect your headset to your PC via Wi-Fi or cable.
@@ -58,8 +58,8 @@ Please download and use Unity **2023.2.20f**.
 
 6. **Meta XR Simulator**:  
    https://assetstore.unity.com/packages/tools/integration/meta-xr-simulator-266732
-   
-![2](https://github.com/user-attachments/assets/1f1050e0-3444-43ec-af6c-e4e9a8ffd171)
+
+<img src="https://github.com/user-attachments/assets/1f1050e0-3444-43ec-af6c-e4e9a8ffd171" width="500">   
 
 ## Download Required Assets from Unity Asset Store
 
@@ -90,7 +90,7 @@ Please download and use Unity **2023.2.20f**.
 1. Open **Unity Hub** and create a new project.
 2. Select the **3D (URP) Core** template, name your project, and create it.
 
-![3](https://github.com/user-attachments/assets/9de03a5c-d98b-44c6-81b9-e51b2f121961)
+<img src="https://github.com/user-attachments/assets/9de03a5c-d98b-44c6-81b9-e51b2f121961" width="500"> 
 
 ---
 
@@ -116,13 +116,13 @@ In my case I had everything updated to the latest (71.0.0 at the time) except "M
 
 After those packages were downgraded, Unity functioned properly again!
 
-![4](https://github.com/user-attachments/assets/ab217c4f-036a-4dce-b91d-420eefcb246c)
+<img src="https://github.com/user-attachments/assets/ab217c4f-036a-4dce-b91d-420eefcb246c" width="500"> 
 
 ### TIP
 
 You can use the easy "Add to My Assets" Button on the respective packages Website to make importing it easier!
 
-![5](https://github.com/user-attachments/assets/e6784739-192d-41cf-b7cf-a9d85e828ec4)
+<img src="https://github.com/user-attachments/assets/e6784739-192d-41cf-b7cf-a9d85e828ec4" width="500"> 
 
 ## Unity Project Settings
 
@@ -141,14 +141,14 @@ You can use the easy "Add to My Assets" Button on the respective packages Websit
 
 With this you get a nice balance (as the name suggests) between performance and visual fidelity!
 
-![6](https://github.com/user-attachments/assets/33fd153e-e753-4b77-a569-2d7e06e14e3e)
+<img src="https://github.com/user-attachments/assets/33fd153e-e753-4b77-a569-2d7e06e14e3e" width="500"> 
 
 ## Unity Build Settings
 
 1. Open **File > Build Settings**.
 2. Switch the Build Platform to **Android**.
 
-![7](https://github.com/user-attachments/assets/a0888522-4af1-4d72-a745-5af209afc9ff)
+<img src="https://github.com/user-attachments/assets/a0888522-4af1-4d72-a745-5af209afc9ff" width="500"> 
 
 ## Unity VR Scene Setup
 Create a new scene and name it **Lightsaber_Training_VR**. This is where the lightsaber training in VR is done!
@@ -169,8 +169,7 @@ Click the **OVRCameraRig** child object where the OVR Manager script component i
     - **Boundary Visibility Support**: Set to **Required** or **Supported**.
     - **Insight Passthrough and Guardian Boundary**: Set to **Enable Passthrough**.
 
-![8](https://github.com/user-attachments/assets/4528037c-80d3-4af9-88cb-952415694079)
-
+<img src="https://github.com/user-attachments/assets/4528037c-80d3-4af9-88cb-952415694079" width="500"> 
 
 #### Adding Building Blocks
  1. On the upper left side there should be a Button called **Meta XR Tools**
@@ -195,7 +194,7 @@ After the **Passthrough Building Block** has been added to the scene, a new obje
 Add an empty child object to the **OVRCameraRig**, and name it **PlayerTarget**, this will be the point where **Enemies** will try to,
 aim and shoot at the user! In a later section of this cookbook, a script will be attached to this object!
 
-![9](https://github.com/user-attachments/assets/02bee659-d679-43cf-8251-79d0168d12a6)
+<img src="https://github.com/user-attachments/assets/02bee659-d679-43cf-8251-79d0168d12a6" width="500"> 
 
 #### Set Camera Background
 1. Navigate to **OVRCameraRig > TrackingSpace > CenterEyeAnchor > Environment**.
@@ -230,7 +229,7 @@ When enabling **Post Processing** on the **CenterEyeAnchor**, you will loose the
 4. Beware on any automatic adjustments that re-enabe hand interactions! Its probably best to set those errors to "Ignore", 
    so they wont appear again!
 
-![10](https://github.com/user-attachments/assets/fea5bbb0-a192-493f-b79b-d8561ed17af2)
+<img src="https://github.com/user-attachments/assets/fea5bbb0-a192-493f-b79b-d8561ed17af2" width="500"> 
 
 # Game Implementation: Lightsaber Training
 
@@ -446,17 +445,17 @@ Add the following components:
 
 Make sure the **Rigidbody** has the following settings:
 
-![11](https://github.com/user-attachments/assets/5aa8636d-6a36-46b1-960b-0c21e97644e0) 
-![12](https://github.com/user-attachments/assets/9fa66a9e-9c8f-44e8-b5f2-f0b00184adae)
+<img src="https://github.com/user-attachments/assets/5aa8636d-6a36-46b1-960b-0c21e97644e0" width="410"> 
+<img src="https://github.com/user-attachments/assets/9fa66a9e-9c8f-44e8-b5f2-f0b00184adae" width="500"> 
 
 Alter the existing **Volumetric Line Behaviour** component so it has these settings as a base:
 
-![13](https://github.com/user-attachments/assets/502aebf4-12ea-4e17-9a7f-1209218da55f)
+<img src="https://github.com/user-attachments/assets/502aebf4-12ea-4e17-9a7f-1209218da55f" width="500"> 
 
 Add an empty child object to the **Projectile** prefab and name it **Light**. Add a **Light** component to it and set it to
 **Realtime**. Adjust the settings to your liking but for parrity's sake here are the used settings:
 
-![14](https://github.com/user-attachments/assets/f13ce808-55fe-460f-89a2-8c0c6384c8c9)
+<img src="https://github.com/user-attachments/assets/f13ce808-55fe-460f-89a2-8c0c6384c8c9" width="500"> 
 
 ## Creating the Projectile Script
 
