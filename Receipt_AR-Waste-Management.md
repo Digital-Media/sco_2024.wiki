@@ -18,9 +18,9 @@ The **AR Cooking Book** is an interactive Augmented Reality (AR) experience that
 
 ---
 
-## **1️⃣ Setting Up the Project**
+## **Setting Up the Project**
 
-### **📌 A. Install Unity and Required Packages**
+### **A. Install Unity and Required Packages**
 
 1. **Open Unity Hub** and create a **new 3D project**.
 2. **Install AR Foundation & XR Interaction Toolkit**:
@@ -130,9 +130,9 @@ The **AR Cooking Book** is an interactive Augmented Reality (AR) experience that
 1. **Add an AR Camera**:
    - `Hierarchy → XR → AR Session Origin`.
    - Inside **AR Session Origin**, add:
-     - ✅ **AR Camera Manager**
-     - ✅ **AR Raycast Manager**
-     - ✅ **AR Pose Driver**
+     - **AR Camera Manager**
+     - **AR Raycast Manager**
+     - **AR Pose Driver**
 2. **Enable Plane Detection**:
    - `Hierarchy → Create Empty → Rename it "AR Plane Manager"`.
    - Add:
@@ -255,11 +255,10 @@ public class PinchToScale : MonoBehaviour
 }
 ```
 
-✅ **Now, users can move, rotate, and resize objects in AR!** 🎮🔥
 
 ---
 
-## **5️⃣ Implementing Cooking Steps in AR**
+## **Implementing Cooking Steps in AR**
 
 1. Display **step-by-step instructions** in a UI overlay.
 2. Implement **voice commands** (e.g., "Next Step") to move through the recipe.
