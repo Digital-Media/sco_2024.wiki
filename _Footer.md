@@ -1,6 +1,6 @@
-# **📌 AR Cooking Book: Interactive Augmented Reality Experience**
+# ** AR Cooking Book: Interactive Augmented Reality Experience**
 
-## **🎯 Overview**
+## ** Overview**
 
 The AR Cooking Book is an interactive Augmented Reality (AR) application designed to provide users with an immersive cooking experience. Users can place, move, rotate, and scale virtual kitchen objects while following a step-by-step cooking guide. By leveraging Unity’s AR Foundation and XR Interaction Toolkit, this project delivers a realistic AR cooking simulation, allowing users to interact with utensils and ingredients within their real-world environment.
 
@@ -10,7 +10,7 @@ https://github.com/user-attachments/assets/bf4cb9bc-89bc-4bb6-87e8-65ba7d5187ba
 
 
 ---
-## **📖 Table of Contents**
+## ** Table of Contents**
 
 1. **Setting Up the Project**
 2. **Deploying to Android**
@@ -183,15 +183,15 @@ The **ARCore XR Plugin** package lets you build augmented reality apps for **And
 - The placed **3D Cube appears in AR space**.  
 ---
 
-## **2️⃣ Deploying to Android**
+## ** Deploying to Android**
 
-### **📌 A. Enable Developer Mode on Android**
+### ** A. Enable Developer Mode on Android**
 
 1. Open **Settings → About Phone → Tap "Build Number" 7 times**.
 2. Enable **USB Debugging** in **Developer Options**.
 3. Connect your phone to your PC via **USB**.
 
-## 📌 B. Setting Up AR Components in Unity
+## B. Setting Up AR Components in Unity
 
 ### 1. Add an AR Camera
 - Navigate to `Hierarchy → XR → AR Session Origin`.
@@ -322,7 +322,7 @@ The **ARCore XR Plugin** package lets you build augmented reality apps for **And
 ![image (1)](https://github.com/user-attachments/assets/c38a3f6a-3f2d-4698-a6c3-f77eec8e1667)
 
 
-### **📌 A. Implement AR Object Placement**
+### ** A. Implement AR Object Placement**
 
 1. **Create an "AR Placement Manager"** GameObject.
 2. **Attach the following script** to enable object placement:
@@ -356,21 +356,21 @@ public class ARPlacement : MonoBehaviour
 
 3. Assign a **prefab (e.g., pot, knife, or ingredient)** to `objectToPlace`.
 
-✅ **Now, users can tap on surfaces to place kitchen items!** 🎯
+**Now, users can tap on surfaces to place kitchen items!** 
 
 ---
 
-## **4️⃣ Gesture Controls: Move, Rotate, Scale Objects**
+## ** Gesture Controls: Move, Rotate, Scale Objects**
 
-### **📌 A. Enable Object Interaction**
+### ** A. Enable Object Interaction**
 
 1. Open your **cooking object prefab** (e.g., pot).
 2. Add:
-   - ✅ **XR Grab Interactable**
-   - ✅ **Rigidbody** (`Use Gravity = False`)
-   - ✅ **Collider**
+   - **XR Grab Interactable**
+   - **Rigidbody** (`Use Gravity = False`)
+   - **Collider**
 
-### **📌 B. Implement Pinch-to-Scale (Resize Objects)**
+### ** B. Implement Pinch-to-Scale (Resize Objects)**
 
 1. **Attach this script** to all interactable objects:
 
@@ -412,29 +412,6 @@ public class PinchToScale : MonoBehaviour
 }
 ```
 
-✅ **Now, users can move, rotate, and resize objects in AR!** 🎮🔥
 
 ---
-
-## **5️⃣ Implementing Cooking Steps in AR**
-
-1. Display **step-by-step instructions** in a UI overlay.
-2. Implement **voice commands** (e.g., "Next Step") to move through the recipe.
-3. Add animations for **ingredient mixing and food preparation**.
-
----
-
-## **6️⃣ Testing and Debugging**
-
-- Run the app on multiple Android/iOS devices.
-- Optimize performance by reducing **object complexity**.
-- Check for **gesture accuracy and interaction issues**.
-
----
-
-## **7️⃣ Future Enhancements**
-
-🔹 **Multiplayer Cooking Mode** (Shared AR experience).\n🔹 **Real-time Ingredient Recognition**.\n🔹 **Integration with Smart Kitchen Appliances**.
-
-🚀 **Now, your AR Cooking Book is fully functional!** 🎉 Let me know if you need further improvements! 😊🔥
 
