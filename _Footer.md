@@ -1,4 +1,4 @@
-# ** AR Cooking Book: Interactive Augmented Reality Experience**
+# ** AR Cooking Book: Augmented Reality Experience Real-Time Waste Tracking**
 
 ## ** Overview**
 
