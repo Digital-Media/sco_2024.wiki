@@ -38,4 +38,14 @@ In the application the user stands in front of a bird board in the forest. To cr
 * Select "GLB"
 * Choose your favorite sharing option so that we can use the GLB object on the computer. I upload it to Google Drive and download the object on my computer.
 
+### Step 2 - Take a picture of the bird board
+Since the scanned 3d object has some holes in the center due to too little contrast. We will place a picture in front of this area of the bird board. If you scanned something else you can skip this step.
+
+* Stand in front of the bird board (closer than before).
+* Take a picture of the bird board with your mobile camera.
+* See the image below for dimensions.
+* Share the image so that we can you it on the computer.
+<img src="https://github.com/user-attachments/assets/9ee1b660-0a91-4ae0-94dc-e77c49ff9d22" width="400" height="254">
+
+### Step 3 - Clean the scanned 3d object in Blender
  
