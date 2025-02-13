@@ -71,6 +71,7 @@ To create a relaxing forest scene we download appropriate free 3D objects such a
 * Download the mp3 birdsong file from [Pixabay](https://pixabay.com/sound-effects/garden-birdsong-with-curlew-16937/).
 * Download the 3D objects from the following links. By clicking on _"Download"_ and selecting _"Download GLB"_.
 <img src="https://github.com/user-attachments/assets/e2ba5315-b32f-4a3b-a4bc-1a82848eda86">
+
 ### Links to 3D objects
 * [Mushroom](https://poly.pizza/m/f35tumnmt3N)
 * [Flower](https://poly.pizza/m/dYQFgjU5Eqx)
