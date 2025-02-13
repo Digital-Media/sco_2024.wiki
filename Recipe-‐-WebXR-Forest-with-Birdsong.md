@@ -152,3 +152,6 @@ Now, we have everything we need to put together our application.
 * Click _"Build"_ and inspect your scene in the Simulator.
 <image src="https://github.com/user-attachments/assets/ff374261-42e6-4217-835c-99005e4976f3">
 
+### Step 7 - Include Birdsong
+
+
