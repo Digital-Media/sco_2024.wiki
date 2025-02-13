@@ -81,12 +81,21 @@ To create a relaxing forest scene we download appropriate free 3D objects such a
 * You can also browse for other 3D object and sound files if you want.
 
 ### Step 5 - Create new 8thWall project.
-
+8thWall is a pioneering company in the field of augmented reality, it is part of Niantic, the creators of Pokémon GO. They offer a powerful WebXR development platform that enables extended reality experiences directly in a web browser, without requiring users to install an app. Built with JavaScript and Three.js, it allows developers to create immersive XR applications that work across iOS, Android, desktop devices, and XR headsets. They also offer cloud-based hosting and easy deployment. In summer 2024 they released Niantic Studio a visual editor and web gaming engine which we will use for our project.
 
 * Open [8thWall](https://www.8thwall.com/) in your Browser. Make sure you are signed in with your 8thWall Account.
-* Click on "Go to My Projects".
-* Click on "New Project".
-* Fill in the form to create a new project
+* Click on _"Go to My Projects"_.
+* Click on _"New Project"_.
+* Fill in the form to create a new project.
 <image src="https://github.com/user-attachments/assets/418a2816-b9a1-44e9-a08f-e912c7adb46c">
 
+* Select _"Studio: Empty Project"_.
+* Click on _"Clone Project"_.
+* Now Niantic Studio opens.
+<image src="https://github.com/user-attachments/assets/1dc28bdb-8910-40f1-b371-eb2d552e008d">
 
+* Right click on _"Box"_ in the Hierarchy and select _"Delete"_.
+
+#### Overview Niantic Studio
+<image src="https://github.com/user-attachments/assets/e37fff0c-ea7f-4d06-bf01-5f7c3b3fe392">
+<image src="https://github.com/user-attachments/assets/c7f9c219-9776-4eb7-bb24-094a4b8206bd">
