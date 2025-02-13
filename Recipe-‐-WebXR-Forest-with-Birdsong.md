@@ -23,19 +23,19 @@ In the application the user stands in front of a bird board in the forest. To cr
 
 * Stand in front of the object you want to scan.
 * Open the Scaniverse mobile app on your smartphone.
-* Tab on the "+" Button at the bottom of your screen.
-* Select "Mesh" (a digital representation of the object's surface made up of millions of rigidly defined and colored triangles)
-* Select "Large Object / Area".
-* Now your camera should be activated. To start the scanning process tab on the red circle at the bottom.
+* Tab on the _"+"_ Button at the bottom of your screen.
+* Select _"Mesh"_ (a digital representation of the object's surface made up of millions of rigidly defined and colored triangles)
+* Select _"Large Object / Area"_.
+* Now your camera should be activated. To start the scanning process tab on the _red circle_ at the bottom.
 * Walk slowly around the object. Make sure you always hold your phone so that the object is in the middle of the camera view.
 * Walk at least two times around the object to collect enough data and capture it from multiple angles. 
-* To stop the scanning process tap the red circle again.
-* Select the Processing Mode "Detail".
+* To stop the scanning process tap the_ red circle_ again.
+* Select the Processing Mode _"Detail"_.
 * The data processing starts. It might take a couple of minutes to create the mesh. Keep the app open while processing.
-* "Save" your mesh.
-* Tab on "Share" at the bottom right corner. 
-* Select "Export Model".
-* Select "GLB"
+* _"Save"_ your mesh.
+* Tab on _"Share"_ at the bottom right corner. 
+* Select _"Export Model"_.
+* Select _"GLB"_.
 * Choose your favorite sharing option so that we can use the GLB object on the computer. I upload it to Google Drive and download the object on my computer.
 
 ### Step 2 - Take a picture of the bird board
@@ -64,3 +64,5 @@ See this [page](https://docs.blender.org/manual/en/latest/editors/3dview/navigat
 * Delete all unnecessary Vertices.
 * Click on _"File"_ in the Topbar. Select _"Export"_. Select _"glTF 2.0 (.glb/.gltf)"_.
 * Select a file destination for saving. Give your file an appropriate name like "Bird_board.glb". And click on _"Export glTF 2.0"_.
+
+### Step 4 - Download 3D trees and mp3 birdsong
