@@ -68,6 +68,13 @@ See this [page](https://docs.blender.org/manual/en/latest/editors/3dview/navigat
 ### Step 4 - Download 3D objects and mp3 birdsong
 To create a relaxing forest scene we download appropriate free 3D objects such as tree, flower, mushroom, and bird from poly.pizza. Additionally we need a mp3 birdsong file.
 
+* Download the mp3 birdsong file from [Pixabay](https://pixabay.com/sound-effects/garden-birdsong-with-curlew-16937/).
 * Download the 3D objects from the following links. By clicking on _"Download"_ and selecting _"Download GLB"_.
-* You can also browse for other 3D objects in the .glb format if you want.
 <img src="https://github.com/user-attachments/assets/e2ba5315-b32f-4a3b-a4bc-1a82848eda86">
+#### Links to 3D objects
+* [Mushroom](https://poly.pizza/m/f35tumnmt3N)
+* [Flower](https://poly.pizza/m/dYQFgjU5Eqx)
+* [Tree](https://poly.pizza/m/dNWh762PN-6)
+* [Bird](https://poly.pizza/m/3rTjKefT184)
+
+* You can also browse for other 3D object and sound files if you want.
