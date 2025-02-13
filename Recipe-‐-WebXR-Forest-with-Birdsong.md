@@ -99,3 +99,35 @@ To create a relaxing forest scene we download appropriate free 3D objects such a
 #### Overview Niantic Studio
 <image src="https://github.com/user-attachments/assets/e37fff0c-ea7f-4d06-bf01-5f7c3b3fe392">
 <image src="https://github.com/user-attachments/assets/c7f9c219-9776-4eb7-bb24-094a4b8206bd">
+
+### Step 6 - Upload 3D objects, photo, and mp3 file
+* Click on the _"+"_ Button in the Assets area.
+* Select _"Upload..."_.
+* Select all the 3D objects, the photo (from step 2) and the mp3 file and click on _"open"_ in your File Explorer.
+
+### Step 7 - Compose the forest scene
+Now, we have everything we need to put together our application.
+
+#### Camera
+* Select the "Camera" in the Hierarchy.  
+* In the Inspector set the Camera Type on "World", Mobile "AR", and Desktop "Disabled".
+* Set the Rotation X value on 15.
+<image src="https://github.com/user-attachments/assets/1918dcee-5c4c-4b01-9e37-5ad83435b884">
+
+#### Auxiliary plane for the ground
+* Click on "+" Button in the Hierarchy.
+* Select "Plane".
+* Set the X, Y, Z Scale values on 30 in the Inspector.
+
+#### Bird Board
+* Drag and drop the bird board 3D object from Assets into the Hierarchy.
+* Set X, Y, Z Scale on 3 in the Inspector.
+* Set Y Position around -1,9, so that the object stands on the ground.
+* Set Z Position around -0,8.
+* Set Y Rotation on -8.
+* Note that these values might be different depending on your scanned object. Try to place your object in the center of the scene.
+* Click on _"Build"_ in the Launch Toolbar.
+* Click on _"Play"_ in the Launch Toolbar to open the Simulator.
+<image src="https://github.com/user-attachments/assets/68c4412e-1754-4915-8d8e-8fb833ce2c11">
+
+
