@@ -65,4 +65,9 @@ See this [page](https://docs.blender.org/manual/en/latest/editors/3dview/navigat
 * Click on _"File"_ in the Topbar. Select _"Export"_. Select _"glTF 2.0 (.glb/.gltf)"_.
 * Select a file destination for saving. Give your file an appropriate name like "Bird_board.glb". And click on _"Export glTF 2.0"_.
 
-### Step 4 - Download 3D trees and mp3 birdsong
+### Step 4 - Download 3D objects and mp3 birdsong
+To create a relaxing forest scene we download appropriate free 3D objects such as tree, flower, mushroom, and bird from poly.pizza. Additionally we need a mp3 birdsong file.
+
+* Download the 3D objects from the following links. By clicking on _"Download"_ and selecting _"Download GLB"_.
+* You can also browse for other 3D objects in the .glb format if you want.
+<img src="https://github.com/user-attachments/assets/e2ba5315-b32f-4a3b-a4bc-1a82848eda86" width="400" height="254">
