@@ -72,10 +72,21 @@ To create a relaxing forest scene we download appropriate free 3D objects such a
 * Download the 3D objects from the following links. By clicking on _"Download"_ and selecting _"Download GLB"_.
 <img src="https://github.com/user-attachments/assets/e2ba5315-b32f-4a3b-a4bc-1a82848eda86">
 
-### Links to 3D objects
+#### Links to 3D objects
 * [Mushroom](https://poly.pizza/m/f35tumnmt3N)
 * [Flower](https://poly.pizza/m/dYQFgjU5Eqx)
 * [Tree](https://poly.pizza/m/dNWh762PN-6)
 * [Bird](https://poly.pizza/m/3rTjKefT184)
 
 * You can also browse for other 3D object and sound files if you want.
+
+### Step 5 - Create new 8thWall project.
+
+
+* Open [8thWall](https://www.8thwall.com/) in your Browser. Make sure you are signed in with your 8thWall Account.
+* Click on "Go to My Projects".
+* Click on "New Project".
+* Fill in the form to create a new project
+<image src="https://github.com/user-attachments/assets/418a2816-b9a1-44e9-a08f-e912c7adb46c">
+
+
