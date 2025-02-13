@@ -70,4 +70,4 @@ To create a relaxing forest scene we download appropriate free 3D objects such a
 
 * Download the 3D objects from the following links. By clicking on _"Download"_ and selecting _"Download GLB"_.
 * You can also browse for other 3D objects in the .glb format if you want.
-<img src="https://github.com/user-attachments/assets/e2ba5315-b32f-4a3b-a4bc-1a82848eda86" width="1000" height="560">
+<img src="https://github.com/user-attachments/assets/e2ba5315-b32f-4a3b-a4bc-1a82848eda86">
