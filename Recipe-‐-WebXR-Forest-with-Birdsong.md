@@ -44,8 +44,23 @@ Since the scanned 3d object has some holes in the center due to too little contr
 * Stand in front of the bird board (closer than before).
 * Take a picture of the bird board with your mobile camera.
 * See the image below for dimensions.
-* Share the image so that we can you it on the computer.
+* Share the image so that we can use it on the computer.
 <img src="https://github.com/user-attachments/assets/9ee1b660-0a91-4ae0-94dc-e77c49ff9d22" width="400" height="254">
 
-### Step 3 - Clean the scanned 3d object in Blender
- 
+### Step 3 - Clean the scanned 3D object in Blender
+For WebXR applications, it is important that the application is not too big so that it loads fast and runs smoothly. Therefore, it is a good idea to delete unnecessary data points from the scanned 3D object.
+#### Note
+See this [page](https://docs.blender.org/manual/en/latest/editors/3dview/navigate/navigation.html) to learn how to navigate the 3D scene in Blender.
+
+* Download the scanned 3D object from Step 1 to your Computer.
+* Open Blender on your Computer.
+* Create a new _"General"_ file.
+* Click with the right mouse key on the cube in the center and select _"Delete"_.
+* Click on _"File"_ in the Topbar. Select _"Import"_. Select _"glTF 2.0 (.glb/.gltf)"_.
+* Select your scanned 3D object and click on _"Import glTF 2.0"_.
+* Switch from _"Object Mode"_ to _"Edit Mode"_ (top left corner).
+* Select the area you want to delete (Hold left mouse key and drag over the area).
+* Click right mouse key and select _"Delete Vertices"_.
+* Delete all unnecessary Vertices.
+* Click on _"File"_ in the Topbar. Select _"Export"_. Select _"glTF 2.0 (.glb/.gltf)"_.
+* Select a file destination for saving. Give your file an appropriate name like "Bird_board.glb". And click on _"Export glTF 2.0"_.
