@@ -130,4 +130,25 @@ Now, we have everything we need to put together our application.
 * Click on _"Play"_ in the Launch Toolbar to open the Simulator.
 <image src="https://github.com/user-attachments/assets/68c4412e-1754-4915-8d8e-8fb833ce2c11">
 
+#### Photo
+* Click on "+" Button in the Hierarchy.
+* Select "Plane".
+* Right click on the Plane in the Hierarchy, select _"Rename"_ and type "Photo".
+* Set X Rotation on 0.
+* Place and scale the Plane so that it covers the photo area of the bird board.
+* You can use the Inspector or switch between "Translate" and "Scale" Tools in the Viewport.
+* In the Inspector under Standard Material click on the image symbol in the Color row and select the uploaded photo.
+* Drag the Photo object into the Bird board object in the Hierarchy, so that you can move the objects together if needed.
+<image src="https://github.com/user-attachments/assets/5f7e741d-0408-4e09-9538-5b73fbcb8825">
+
+
+#### Other 3D Objects
+* Drag and drop the other 3D objects such as flower, mushroom, and tree from Assets into the Hierarchy.
+* Place, rotate, and scale the objects appropriately.
+* Place the bird, so that it is standing on a branch of the tree.
+* Drag the bird object into the tree object in the Hierarchy, so that you can move the objects together if needed.
+* You can duplicate the objects if you want more objects for your forest scene (right click on object in the Hierarchy, select _"Duplicate"_, move the new object in the Viewport).
+* After placing all the objects you can delete the auxiliary plane in the Hierarchy.
+* Click _"Build"_ and inspect your scene in the Simulator.
+<image src="https://github.com/user-attachments/assets/ff374261-42e6-4217-835c-99005e4976f3">
 
