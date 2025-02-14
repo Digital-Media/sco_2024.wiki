@@ -32,12 +32,12 @@ In the application the user stands in front of a bird board in the forest. To cr
 * Walk at least two times around the object to collect enough data and capture it from multiple angles. 
 * To stop the scanning process tap the _red circle_ again.
 * Select the Processing Mode _"Detail"_.
-<image src="https://github.com/user-attachments/assets/a6f16fea-ee7e-43c9-bac0-0382dce77b36">
+<image src="https://github.com/user-attachments/assets/a6f16fea-ee7e-43c9-bac0-0382dce77b36" width="50%" height="50%">
 
 * The data processing starts. It might take a couple of minutes to create the mesh. Keep the app open while processing.
 * _"Save"_ your mesh.
 * Tab on _"Share"_ at the bottom right corner.
-<image src="https://github.com/user-attachments/assets/8b2ab449-a2c4-482d-a615-89ea048e0fb8">
+<image src="https://github.com/user-attachments/assets/8b2ab449-a2c4-482d-a615-89ea048e0fb8" width="50%" height="50%">
  
 * Select _"Export Model"_.
 * Select _"GLB"_.
