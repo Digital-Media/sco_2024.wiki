@@ -20,7 +20,7 @@ This recipe shows you how to set up a Web Extended Reality (WebXR) application w
 ## Instructions
 ### Step 1 - Scan the bird board
 In the application the user stands in front of a bird board in the forest. To create a realistic 3d model of a bird board we are scanning a real object with Niantic's Scaniverse app. In the park of the town Hagenberg im Mühlkreis in Upperaustria stands a perfect bird board for our use case. Maybe you also have a similar one near you. If not you can also scan other appropriate objects for our scene such as a bush or a bench.
-<image src="https://github.com/user-attachments/assets/b2c32207-1fa6-430c-bf40-5bdef310dc1e">
+<image src="https://github.com/user-attachments/assets/b2c32207-1fa6-430c-bf40-5bdef310dc1e" width="50%" height="50%">
 
 * Stand in front of the object you want to scan.
 * Open the Scaniverse mobile app on your smartphone.
