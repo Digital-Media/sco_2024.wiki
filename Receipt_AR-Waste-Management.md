@@ -9,6 +9,9 @@ Users can see and interact with virtual trash cans, get real-time feedback on pr
 ---
 
 
+https://github.com/user-attachments/assets/5affc01a-6ad3-42f4-b4df-5b9d53b8afe6
+
+
 
 ---
 ## **Table of Contents**
