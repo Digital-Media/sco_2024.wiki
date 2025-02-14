@@ -13,13 +13,14 @@ This recipe shows you how to set up a Web Extended Reality (WebXR) application w
 * (optional) Mixed-Reality-Headset like Meta Quest 3 - Hardware
 
 ## Setup
-1. Create a free profile at [8thWall](https://www.8thwall.com/)
-2. Get the [Scaniverse App](https://scaniverse.com/) from the App Store on your Smartphone
-3. Download and install [Blender](https://www.blender.org/download/) on your Computer
+1. Create a free profile at [8thWall](https://www.8thwall.com/).
+2. Get the [Scaniverse App](https://scaniverse.com/) from the App Store on your Smartphone.
+3. Download and install [Blender](https://www.blender.org/download/) on your Computer.
 
 ## Instructions
 ### Step 1 - Scan the bird board
 In the application the user stands in front of a bird board in the forest. To create a realistic 3d model of a bird board we are scanning a real object with Niantic's Scaniverse app. In the park of the town Hagenberg im Mühlkreis in Upperaustria stands a perfect bird board for our use case. Maybe you also have a similar one near you. If not you can also scan other appropriate objects for our scene such as a bush or a bench.
+<image src="https://github.com/user-attachments/assets/b2c32207-1fa6-430c-bf40-5bdef310dc1e">
 
 * Stand in front of the object you want to scan.
 * Open the Scaniverse mobile app on your smartphone.
@@ -27,13 +28,17 @@ In the application the user stands in front of a bird board in the forest. To cr
 * Select _"Mesh"_ (a digital representation of the object's surface made up of millions of rigidly defined and colored triangles)
 * Select _"Large Object / Area"_.
 * Now your camera should be activated. To start the scanning process tab on the _red circle_ at the bottom.
-* Walk slowly around the object. Make sure you always hold your phone so that the object is in the middle of the camera view.
+* Walk slowly around the object. Ensure you always hold your phone so the object is in the middle of the camera view.
 * Walk at least two times around the object to collect enough data and capture it from multiple angles. 
-* To stop the scanning process tap the_ red circle_ again.
+* To stop the scanning process tap the _red circle_ again.
 * Select the Processing Mode _"Detail"_.
+<image src="https://github.com/user-attachments/assets/a6f16fea-ee7e-43c9-bac0-0382dce77b36">
+
 * The data processing starts. It might take a couple of minutes to create the mesh. Keep the app open while processing.
 * _"Save"_ your mesh.
-* Tab on _"Share"_ at the bottom right corner. 
+* Tab on _"Share"_ at the bottom right corner.
+<image src="https://github.com/user-attachments/assets/8b2ab449-a2c4-482d-a615-89ea048e0fb8">
+ 
 * Select _"Export Model"_.
 * Select _"GLB"_.
 * Choose your favorite sharing option so that we can use the GLB object on the computer. I upload it to Google Drive and download the object on my computer.
