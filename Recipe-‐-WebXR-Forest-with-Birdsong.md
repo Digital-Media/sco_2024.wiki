@@ -109,6 +109,7 @@ To create a relaxing forest scene we download appropriate free 3D objects such a
 
 #### Overview Niantic Studio
 <image src="https://github.com/user-attachments/assets/e37fff0c-ea7f-4d06-bf01-5f7c3b3fe392">
+#### Navigate Scene
 <image src="https://github.com/user-attachments/assets/c7f9c219-9776-4eb7-bb24-094a4b8206bd">
 
 ### Step 6 - Upload 3D objects, photo, and mp3 file
@@ -126,8 +127,8 @@ Now, we have everything we need to put together our application.
 <image src="https://github.com/user-attachments/assets/1918dcee-5c4c-4b01-9e37-5ad83435b884">
 
 #### Auxiliary plane for the ground
-* Click on "+" Button in the Hierarchy.
-* Select "Plane".
+* Click on _"+"_ Button in the Hierarchy.
+* Select _"Plane"_.
 * Set the X, Y, Z Scale values on 30 in the Inspector.
 
 #### Bird Board
@@ -142,8 +143,8 @@ Now, we have everything we need to put together our application.
 <image src="https://github.com/user-attachments/assets/68c4412e-1754-4915-8d8e-8fb833ce2c11">
 
 #### Photo
-* Click on "+" Button in the Hierarchy.
-* Select "Plane".
+* Click on _"+"_ Button in the Hierarchy.
+* Select _"Plane"_.
 * Right click on the Plane in the Hierarchy, select _"Rename"_ and type "Photo".
 * Set X Rotation on 0.
 * Place and scale the Plane so that it covers the photo area of the bird board.
@@ -151,7 +152,6 @@ Now, we have everything we need to put together our application.
 * In the Inspector under Standard Material click on the image symbol in the Color row and select the uploaded photo.
 * Drag the Photo object into the Bird board object in the Hierarchy, so that you can move the objects together if needed.
 <image src="https://github.com/user-attachments/assets/5f7e741d-0408-4e09-9538-5b73fbcb8825">
-
 
 #### Other 3D Objects
 * Drag and drop the other 3D objects such as flower, mushroom, and tree from Assets into the Hierarchy.
@@ -163,6 +163,26 @@ Now, we have everything we need to put together our application.
 * Click _"Build"_ and inspect your scene in the Simulator.
 <image src="https://github.com/user-attachments/assets/ff374261-42e6-4217-835c-99005e4976f3">
 
-### Step 7 - Include Birdsong
+### Step 8 - Include Birdsong
+We also want to include audio to our application.
+
+* Select the Bird object in the Hierarchy.
+* Click on _"New Component"_ in the Inspector and select _"Audio"_.
+* Under Audio set your uploaded mp3 file as Source in the Inspector.
+* Select the checkbox for "Loop" so the audio continues to play. 
+* Select the checkbox for "Positional" so the audio comes from the bird object.
+* Click on _"Build"_ and refresh the Simulator. Now, you should hear the birdsong.
+
+### Step 9 - Publish the application
+Now, we are ready to publish our application so we and others can try it out.
+
+* Click on _"Land"_ in the Launch Toolbar.
+* Write a Message for landing such as "created forest scene".
+* Click on _"Land + Publish"_.
+<image src="https://github.com/user-attachments/assets/7deb56cf-824c-4e2c-93a9-c829770a6a9e">
+
+<image src ="https://github.com/user-attachments/assets/1c7a783f-0abe-4278-9dc2-6b5a1b73a8ea">
+
+
 
 
