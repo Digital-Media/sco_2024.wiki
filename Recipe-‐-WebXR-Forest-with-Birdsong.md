@@ -178,10 +178,19 @@ Now, we are ready to publish our application so we and others can try it out.
 
 * Click on _"Land"_ in the Launch Toolbar.
 * Write a Message for landing such as "created forest scene".
-* Click on _"Land + Publish"_.
+* Click on _"Land Files + Publish"_.
 <image src="https://github.com/user-attachments/assets/7deb56cf-824c-4e2c-93a9-c829770a6a9e">
 
+* You might want to set a Cover Image for your application.
+* Click on _"Done!"_.
 <image src ="https://github.com/user-attachments/assets/1c7a783f-0abe-4278-9dc2-6b5a1b73a8ea">
+
+### Step 10 - Try out your application
+
+* In Niantic Studio click on the burger menu button (top right corner).
+* Select _"My Projects"_.
+* Click on your created project.
+
 
 
 
