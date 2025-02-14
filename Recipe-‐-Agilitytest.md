@@ -34,7 +34,7 @@ The game build will be composed of three scenes.
 
 This recipe will first show how to build *MainScene*, then *Start* and finally *End*. 
 
-### Disclaimer
+## Disclaimer
 
 As the focus of this recipe is to have a running build at the end and not a totally finished game, this recipe will only explain how to create a build which can be played. Therefore, do not expect the things of a finished game in this recipe, like beauty, detailed verification of text input and consideration for the edgecases. 
 
