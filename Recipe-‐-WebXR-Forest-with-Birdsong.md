@@ -60,14 +60,20 @@ See this [page](https://docs.blender.org/manual/en/latest/editors/3dview/navigat
 * Download the scanned 3D object from Step 1 to your Computer.
 * Open Blender on your Computer.
 * Create a new _"General"_ file.
-* Click with the right mouse key on the cube in the center and select _"Delete"_.
+* Click with the right mouse key on the default cube in the center and select _"Delete"_.
 * Click on _"File"_ in the Topbar. Select _"Import"_. Select _"glTF 2.0 (.glb/.gltf)"_.
 * Select your scanned 3D object and click on _"Import glTF 2.0"_.
+<image src="https://github.com/user-attachments/assets/c38eab45-0755-41a6-b8a6-cef1798ec326">
+
+* Ensure the object is selected in the scene, it should have an orange border. If not click on it.
 * Switch from _"Object Mode"_ to _"Edit Mode"_ (top left corner).
 * Select the area you want to delete (Hold left mouse key and drag over the area).
 * Click right mouse key and select _"Delete Vertices"_.
-* Delete all unnecessary Vertices.
+<image src="https://github.com/user-attachments/assets/c4783a6d-c5f8-4c07-9fa6-adb41fdd8f23">
+
+* Delete all unnecessary Vertices so that only the bird board remains.
 * Click on _"File"_ in the Topbar. Select _"Export"_. Select _"glTF 2.0 (.glb/.gltf)"_.
+<image src="https://github.com/user-attachments/assets/ffd281e8-e64a-4665-8720-bb2cf861b20a">
 * Select a file destination for saving. Give your file an appropriate name like "Bird_board.glb". And click on _"Export glTF 2.0"_.
 
 ### Step 4 - Download 3D objects and mp3 birdsong
