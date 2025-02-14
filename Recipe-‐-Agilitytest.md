@@ -675,6 +675,8 @@ If one runs the game in the editor, *StartCube* should move to the front of the 
 
 ![After adding StartCube](https://github.com/user-attachments/assets/5153f23a-9da4-4ab0-a5cb-d7fe23533512)
 
+As all the provided scripts are their final version, the next things (camera, obstacles, UI of *MainScene*, ...) can only be tested after the creation of the scene *Start* is finished. Running the game in the editor before *Start* is finished will result in NullException since the next scripts rely on *GameSettings* exisiting before them. Errors related to OptiTrack will also appear in the console but they are not negible when testing just these scripts.
+
 ### Adjusting main camera
 
 At the beginning the camera will be static and show *StartCube* so that the player can move to it. After the test started, it will follow the player.
@@ -1508,6 +1510,10 @@ add an EventListener.
 7. For the dropdown **No Function**, click on it and select `SceneLoader > LoadScene ()`
 5. The text of the button can be set in its child *Text (TMP)*
 
+When the creation of this scene is finished, *Start* and *MainScene* should now work in the editor. 
+OptiTrack is not needed for testing the logic because the character can be moved via the *Move Tool*. 
+In the *Console* only errors related to OptiTrack should appear during the test since the game is not yet connected with it.
+
 ## Creating the scene End
 
 This scene displays the end values and has a button to quit the game.
@@ -1647,8 +1653,9 @@ Prefer actual removal over using masks since masked areas cannot be tracked.
 7. Place the calibration square to the center of the space the player will move because 
 it will also be the center of the room in the game.
     - Additionally, the positive z-direction should be the wall side where the screen is.
+    - The following picture shows where and how the origin should be placed for the game when the playing space is smaller than the real room.
 
-![How to place the calibration square](https://github.com/user-attachments/assets/28749302-1f11-46c4-95b4-dbc549e0a4f7)
+![How to set the ground plane when the playing space is smaller than the real room](https://github.com/user-attachments/assets/ca348680-a88b-4455-9674-4ca7c1c4cc3d)
 
 8. Click **Set Ground Plane**
 9. When the ground plane is set, the calibration square can be removed.
