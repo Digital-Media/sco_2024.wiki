@@ -414,14 +414,6 @@ public class PinchToScale : MonoBehaviour
 }
 ```
 
-
-
-## **Implementing Cooking Steps in AR**
-
-1. Display **step-by-step instructions** in a UI overlay.
-2. Implement **voice commands** (e.g., "Next Step") to move through the recipe.
-3. Add animations for **ingredient mixing and food preparation**.
-
 ---
 
 Rawan GOMAA
