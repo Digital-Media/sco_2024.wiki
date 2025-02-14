@@ -2,7 +2,9 @@
 
 ## **Overview**
 
-The AR Cooking Book is an interactive Augmented Reality (AR) application designed to provide users with an immersive cooking experience. Users can place, move, rotate, and scale virtual kitchen objects while following a step-by-step cooking guide. By leveraging Unity’s AR Foundation and XR Interaction Toolkit, this project delivers a realistic AR cooking simulation, allowing users to interact with utensils and ingredients within their real-world environment.
+An Augmented Reality (AR) application called the AR Trash Tracker was created in Unity to help with rubbish tracking, sorting, and identification. In order to make waste management more effective and interesting, this project makes use of Unity's AR Foundation and XR Interaction Toolkit to develop an interactive experience that allows users to scan and categorize trash using AR overlays.
+
+Users can see and interact with virtual trash cans, get real-time feedback on proper trash disposal, and use AR-based sorting mechanisms to gain a better understanding of recycling procedures by utilizing AR technology. The project integrates real-time object identification and tracking in Unity with the goal of improving waste disposal education.
 
 ---
 
