@@ -1,4 +1,4 @@
-# **AR Cooking Book: Interactive Augmented Reality Experience**
+# **AR: Interactive Augmented Reality Experience**
 
 ## **Overview**
 
