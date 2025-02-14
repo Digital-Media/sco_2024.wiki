@@ -174,7 +174,7 @@ Save the scene and close Maya because we are finished with creating.
 2. In this folder click RMB and select **Import new Asset**.
 3. Navigate to `Maya/scenes/models` where the exported models are saved, select all the models and click on **Import**.
 4. Select all the models in the panel **Project** and do the following in the panel **Inspector**:
-    - In **Rig** set **Animation Type** to "None" and click **Apply**.
+    - In **Rig** set **Animation Type** to *None* and click **Apply**.
     - In **Animation** deselect **Import Animation** and click **Apply**.
 5. Download the Y-Bot from [Mixamo](https://www.mixamo.com/) and place it in the same folder.
     - Visit the website and log in
@@ -182,7 +182,7 @@ Save the scene and close Maya because we are finished with creating.
     - Select the character and click on **Download**.
     - In the window **Download Settings** choose "FBX for Unity" as **Format** and "T-Pose" as **Pose**
 6. Select the character and do the following in the panel **Inspector**:
-    - In **Rig** set **Animation Type** to "Humanoid" and click **Apply**.
+    - In **Rig** set **Animation Type** to *Humanoid* and click **Apply**.
     - In **Animation** deselect **Import Animation** and click **Apply**.
 6. Create a new folder `Sounds` under `Assets` in the panel **Project**. Everything related to sounds will be saved here.
 7. Download the two sounds (see [Requirements](#requirements)) and save them in this folder.
@@ -237,10 +237,10 @@ This is the scene where the playing happens.
 
 1. Navigate to the folder `Scenes`, press RMB and select `Create > Scene`.
 2. Name it "MainScene" and doubleclick it to switch to this scene.
-3. Delete the scene "SampleScene".
+3. Delete the scene *SampleScene*.
 4. Open the window **Build Settings** by clicking on `File > Build Settings...`.
-5. In **Scenes In Build** select "Scenes/SampleScene", click RMB and click on **Remove Selection**.
-6. To add MainScene, click **Add Open Scenes**.
+5. In **Scenes In Build** select *Scenes/SampleScene*, click RMB and click on **Remove Selection**.
+6. To add *MainScene*, click **Add Open Scenes**.
 7. Close this window.
 
 ### Create the GameObject GameSettings 
@@ -513,6 +513,7 @@ public class RoomSetup : MonoBehaviour
 2. Create a folder `Prefabs` in `Assets`. This folder will contain all the prefabs.
 3. In this folder create the folder `BaseModels` which contains prefabs that serve as building blocks.
 4. Drag *OneMeterC* from `Models` into the panel **Hierachy** to place it into the scene.
+5. Set **Position** to (0,0,0).
 2. While it is selected in the hierachy, click RMB and select `Prefab > Unpack`.
 4. Drag and drop the material *Grid_Mat* on this object.
 5. Drag and drop the GameObject from **Hierachy** to `Prefabs/BaseModels` to turn it into a prefab.
@@ -666,7 +667,7 @@ public class StartLevel : MonoBehaviour
 4. In the component **Box Collider** activate **Is Trigger**.
 5. Add the component **Start Level**
 
-If one runs the game in the editor, it should look like the following picture:
+If one runs the game in the editor, *StartCube* should move to the front of the room like in the following picture:
 
 ![After adding StartCube](https://github.com/user-attachments/assets/5153f23a-9da4-4ab0-a5cb-d7fe23533512)
 
@@ -1295,11 +1296,11 @@ will appear. Click on **Import TMP Essentials** and close the window.
 4. Click RMB on the GameObject *Panel* and create another panel as a child.
 5. Name it "CoinInfo"
 6. Do the following in **Inspector**:
+    - For **Image** set **Color** to white
     - Adjust the values of **Rect Transform** according to the picture:
 
 ![Rect Transform of CoinInfo](https://github.com/user-attachments/assets/a3ea49f4-763c-4fca-8b21-cc75c93cbd64)
 
-    - For **Image** set **Color** to FFFFFF
 7. Add this GameObject two *Text - TextMesh Pro* as child objects: 
 One named "Title" while the other is named "Value".
 7. Set the values of *Title* according to this picture:
@@ -1324,7 +1325,7 @@ This is the scene where setting the game settings happens.
 1. Delete the GameObject *GameSetting* from the scene *MainScene* and save the scene.
 2. Navigate to the folder `Scenes`, press RMB and select `Create > Scene`.
 2. Name it "Start" and doubleclick it to switch to this scene.
-3. Recreate the GameObject *GameSettings*. See [this section](#GameSettings) for the steps.
+3. Recreate the GameObject *GameSettings*. See [this section](#Create-the-GameObject-GameSettings) for the steps.
 4. Open the window **Build Settings** by clicking on `File > Build Settings...`.
 5. In **Scenes In Build** click **Add Open Scenes** to add *Start*.
 6. Select this scene and drag it to the top, so that it is the first scene.
@@ -1673,7 +1674,7 @@ This will be the server and local address for the game.
 1. Plug the portable drive to the PC/laptop where Motive is.
 2. Navigate to the folder `AgilityTest/Build` and click on the file *AT*.
 3. Enter as the server and the local address the address from **Local interface** in Motive.
-4. Enter "Player" as the skeleton asset name because this is how it named in Motive.
+4. Enter "Player" as the skeleton asset name because this is how it was named in Motive.
 5. Fill the player setup.
 6. Enter the size of the space the player will move in as the room size.
 7. Fill the obstacle setup.
