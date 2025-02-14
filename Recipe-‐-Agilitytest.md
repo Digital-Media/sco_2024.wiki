@@ -32,7 +32,11 @@ The game build will be composed of three scenes.
 - *End*
     - In this scene, the survived time, the collected coins, the initial and current spawn time as well as the initial and current obstacle speed is shown.
 
-This recipe will first show how to build *MainScene*, then *Start* and finally *End*.
+This recipe will first show how to build *MainScene*, then *Start* and finally *End*. 
+
+### Disclaimer
+
+As the focus of this recipe is to have a running build at the end and not a totally finished game, this recipe will only explain how to create a build which can be played. Therefore, do not expect the things of a finished game in this recipe, like beauty, detailed verification of text input and consideration for the edgecases. 
 
 ## Setup
 
