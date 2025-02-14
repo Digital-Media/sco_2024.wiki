@@ -190,8 +190,10 @@ Now, we are ready to publish our application so we and others can try it out.
 * In Niantic Studio click on the burger menu button (top right corner).
 * Select _"My Projects"_.
 * Click on your created project.
+* On the project overview page scan the QR code with your smartphone camera to open the application on your smartphone.
+<image src="https://github.com/user-attachments/assets/4ae14bd4-6b29-4755-91fc-650ae3c8fae5">
 
+* Allow camera and motion sensor use when prompted.
 
-
-
+Now your application should load and you can augment your environment with a relaxing forest scene. 
 
