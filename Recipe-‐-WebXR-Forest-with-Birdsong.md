@@ -12,12 +12,15 @@ This recipe shows you how to set up a Web Extended Reality (WebXR) application w
 * Smartphone - Hardware
 * (optional) Mixed-Reality-Headset like Meta Quest 3 - Hardware
 
+
 ## Setup
 1. Create a free profile at [8thWall](https://www.8thwall.com/).
 2. Get the [Scaniverse App](https://scaniverse.com/) from the App Store on your Smartphone.
 3. Download and install [Blender](https://www.blender.org/download/) on your Computer.
 
+
 ## Instructions
+
 ### Step 1 - Scan the bird board
 In the application the user stands in front of a bird board in the forest. To create a realistic 3d model of a bird board we are scanning a real object with Niantic's Scaniverse app. In the park of the town Hagenberg im Mühlkreis in Upperaustria stands a perfect bird board for our use case. Maybe you also have a similar one near you. If not you can also scan other appropriate objects for our scene such as a bush or a bench.
 
@@ -44,6 +47,7 @@ In the application the user stands in front of a bird board in the forest. To cr
 * Select _"GLB"_.
 * Choose your favorite sharing option so that we can use the GLB object on the computer. I upload it to Google Drive and download the object on my computer.
 
+
 ### Step 2 - Take a picture of the bird board
 Since the scanned 3d object has some holes in the center due to too little contrast. We will place a picture in front of this area of the bird board. If you scanned something else you can skip this step.
 
@@ -52,6 +56,7 @@ Since the scanned 3d object has some holes in the center due to too little contr
 * See the image below for dimensions.
 * Share the image so that we can use it on the computer.
 <img src="https://github.com/user-attachments/assets/9ee1b660-0a91-4ae0-94dc-e77c49ff9d22" width="400" height="254">
+
 
 ### Step 3 - Clean the scanned 3D object in Blender
 For WebXR applications, it is important that the application is not too big so that it loads fast and runs smoothly. Therefore, it is a good idea to delete unnecessary data points from the scanned 3D object.
@@ -139,6 +144,7 @@ To create a relaxing forest scene we download appropriate free 3D objects such a
 * Select _"Upload..."_.
 * Select all the 3D objects, the photo (from step 2) and the mp3 file and click on _"open"_ in your File Explorer.
 
+
 ### Step 7 - Compose the forest scene
 Now, we have everything we need to put together our application.
 
@@ -185,6 +191,7 @@ Now, we have everything we need to put together our application.
 * Click _"Build"_ and inspect your scene in the Simulator.
 <image src="https://github.com/user-attachments/assets/ff374261-42e6-4217-835c-99005e4976f3">
 
+
 ### Step 8 - Include Birdsong
 We also want to include audio to our application.
 
@@ -194,6 +201,7 @@ We also want to include audio to our application.
 * Select the checkbox for "Loop" so the audio continues to play. 
 * Select the checkbox for "Positional" so the audio comes from the bird object.
 * Click on _"Build"_ and refresh the Simulator. Now, you should hear the birdsong.
+
 
 ### Step 9 - Publish the application
 Now, we are ready to publish our application so we and others can try it out.
@@ -206,6 +214,7 @@ Now, we are ready to publish our application so we and others can try it out.
 * You might want to set a Cover Image for your application.
 * Click on _"Done!"_.
 <image src ="https://github.com/user-attachments/assets/1c7a783f-0abe-4278-9dc2-6b5a1b73a8ea">
+
 
 ### Step 10 - Try out your application
 
