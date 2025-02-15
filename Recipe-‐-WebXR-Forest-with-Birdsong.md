@@ -1,4 +1,4 @@
-This recipe shows you how to set up a Web Extended Reality (WebXR) application where the user augments their environment with a relaxing forest with calming birdsong. Watch the video or use this link [https://8th.io/mhdv58](https://8th.io/mhdv) on your smartphone to see what we are going to build. 
+This recipe shows you how to set up a Web Extended Reality (WebXR) application where the user augments their environment with a relaxing forest with calming birdsong. Watch the video or use this link [https://fleurisma.8thwall.app/forest-scene/](https://fleurisma.8thwall.app/forest-scene/) on your smartphone to see what we are going to build. 
 
 https://github.com/user-attachments/assets/752932bf-f513-42eb-af31-a8ddf68880d4
 
