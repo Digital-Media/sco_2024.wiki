@@ -15,6 +15,9 @@ https://github.com/user-attachments/assets/6026fc38-50d2-424b-95a1-be9443ec9adb
 * Smartphone - Hardware
 * (optional) Mixed-Reality-Headset like Meta Quest 3 - Hardware
 
+***
+
+
 
 ## Setup
 1. Create a free profile at [8thWall](https://www.8thwall.com/).
@@ -334,6 +337,6 @@ If you have a mixed reality headset such as Meta Quest 3 you can also use it for
 * The experience opens, click on _"Enter AR"_.
 * Now you should be in the forest scene.
 
+***
 
-
-
+I hope you enjoyed creating this little Augmented Reality experience and got exited to try out more spatial computing recipes. You can be proud of yourself. Maybe show the application to some of your friends.
