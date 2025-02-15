@@ -1,5 +1,9 @@
 # How to create an Alien Invasion in your living room 
 
+Download the game you will need to install it on the quest with the Sidequest App.
+
+https://drive.google.com/file/d/1jTyorUH_AKpBYNc8qWAuAtmIZWbI4eLq/view?usp=sharing
+
 ![AlienInvasion](https://github.com/user-attachments/assets/9225424e-ca23-404c-82cb-969a72cfb3f1)
 
 # Software
