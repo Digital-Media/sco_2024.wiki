@@ -220,7 +220,8 @@ We also want to include audio to our application.
 * Give your file a name like "interactiveAudio.ts".
 * Your file should open automatically in the Code Editor.
 * Copy and paste the following code into the file.
-`
+
+```
 import * as ecs from '@8thwall/ecs'
 
 ecs.registerComponent({
@@ -277,7 +278,7 @@ ecs.registerComponent({
   },
   remove: (world, component) => {
   },
-})`
+})```
 
 #### Add component to bird object
 * Select your bird object in the Hierarchy.
