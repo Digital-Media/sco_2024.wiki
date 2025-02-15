@@ -103,20 +103,23 @@ See this [page](https://docs.blender.org/manual/en/latest/editors/3dview/navigat
 * Select a file destination for saving. Give your file an appropriate name like "Bird_board.glb". And click on _"Export glTF 2.0"_.
 
 
-### Step 4 - Download 3D objects and mp3 birdsong
-To create a relaxing forest scene we download appropriate free 3D objects such as tree, flower, mushroom, and bird from poly.pizza. Additionally we need a mp3 birdsong file.
+### Step 4 - Download 3D objects, Icons and mp3 birdsong
+To create a relaxing forest scene we download appropriate free 3D objects such as tree, flower, mushroom, and bird from poly.pizza. Additionally we need some icons for the interaction and a mp3 birdsong file.
 
 * Download the mp3 birdsong file from [Pixabay](https://pixabay.com/sound-effects/garden-birdsong-with-curlew-16937/).
-* Download the 3D objects from the following links. By clicking on _"Download"_ and selecting _"Download GLB"_.
+* Download the pause and play icon from the following link list.
+* Download the 3D objects from the following link list. By clicking on _"Download"_ and selecting _"Download GLB"_.
 <img src="https://github.com/user-attachments/assets/e2ba5315-b32f-4a3b-a4bc-1a82848eda86">
 
-#### Links to 3D objects
+#### Links to 3D objects and Icons
+* [Play Icon](https://icons8.com/icons/set/audio-play)
+* [Pause Icon](https://icons8.com/icons/set/audio-pause)
 * [Mushroom](https://poly.pizza/m/f35tumnmt3N)
 * [Flower](https://poly.pizza/m/dYQFgjU5Eqx)
 * [Tree](https://poly.pizza/m/dNWh762PN-6)
 * [Bird](https://poly.pizza/m/3rTjKefT184)
 
-* You can also browse for other 3D object and sound files if you want.
+* You can also browse for other 3D object, icon, and sound files if you want.
 
 
 ### Step 5 - Create new 8thWall project.
@@ -195,15 +198,99 @@ Now, we have everything we need to put together our application.
 <image src="https://github.com/user-attachments/assets/ff374261-42e6-4217-835c-99005e4976f3">
 
 
-### Step 8 - Include Birdsong
+### Step 8 - Include interactive audio
 We also want to include audio to our application.
 
+#### Add audio 
 * Select the Bird object in the Hierarchy.
 * Click on _"New Component"_ in the Inspector and select _"Audio"_.
 * Under Audio set your uploaded mp3 file as Source in the Inspector.
 * Select the checkbox for "Loop" so the audio continues to play. 
 * Select the checkbox for "Positional" so the audio comes from the bird object.
-* Click on _"Build"_ and refresh the Simulator. Now, you should hear the birdsong.
+
+#### Add UI Element
+* Click on _"+"_ button in the Hierarchy.
+* Select _"UI Element"_.
+* Place the UI Element under your Photo object in the Hierarchy.
+* Place the UI Element in front of your Photo object in the Viewport.
+
+#### Add interaction component
+* Click on the _"+"_ button in Assets.
+* Select _"New file..."_ and _"Empty file..."_.
+* Give your file a name like "interactiveAudio.ts".
+* Your file should open automatically in the Code Editor.
+* Copy and paste the following code into the file.
+`
+import * as ecs from '@8thwall/ecs'
+
+ecs.registerComponent({
+  name: 'interactiveAudio',
+  schema: {
+    screenRef: ecs.eid,
+    // @asset
+    imagePlay: ecs.string,
+    // @asset
+    imagePause: ecs.string,
+  },
+  schemaDefaults: {
+  },
+  data: {
+  },
+  stateMachine: ({world, eid, schemaAttribute}) => {
+    ecs.defineState('on')
+      .onEnter(() => {
+        ecs.Audio.mutate(world, eid, (cursor) => {
+          cursor.paused = false
+        })
+        ecs.Ui.mutate(world, schemaAttribute.get(eid).screenRef, (cursor) => {
+          cursor.image = schemaAttribute.get(eid).imagePause
+        })
+      })
+      .onEvent(
+        ecs.input.SCREEN_TOUCH_START,
+        'off',
+        {
+          target: schemaAttribute.get(eid).screenRef,
+        }
+      )
+      .initial()
+    ecs.defineState('off')
+      .onEnter(() => {
+        ecs.Audio.mutate(world, eid, (cursor) => {
+          cursor.paused = true
+        })
+        ecs.Ui.mutate(world, schemaAttribute.get(eid).screenRef, (cursor) => {
+          cursor.image = schemaAttribute.get(eid).imagePlay
+        })
+      })
+      .onEvent(
+        ecs.input.SCREEN_TOUCH_START,
+        'on',
+        {
+          target: schemaAttribute.get(eid).screenRef,
+        }
+      )
+  },
+  add: (world, component) => {
+  },
+  tick: (world, component) => {
+  },
+  remove: (world, component) => {
+  },
+})`
+
+#### Add component to bird object
+* Select your bird object in the Hierarchy.
+* Click on _"+ New Component"_ in the Inspector.
+* Select _"Custom Components"_, select your created component.
+* Set the UI Element for "Screen Ref".
+* Set the play.png for "Image Play".
+* Set the pause.png for "Image Pause".
+
+* Click on _"Build"_ and refresh the Simulator.
+* Now, you should hear the birdsong.
+* You can pause it by clicking on the pause icon in front of the bird board.
+* Then you can click the play icon to hear the audio again.
 
 
 ### Step 9 - Publish the application
@@ -220,7 +307,9 @@ Now, we are ready to publish our application so we and others can try it out.
 
 
 ### Step 10 - Try out your application
+Congratulations for coming so far. Now we harvest the fruits of our hard work.
 
+#### Smartphone
 * In Niantic Studio click on the burger menu button (top right corner).
 * Select _"My Projects"_.
 * Click on your created project.
@@ -228,6 +317,19 @@ Now, we are ready to publish our application so we and others can try it out.
 <image src="https://github.com/user-attachments/assets/4ae14bd4-6b29-4755-91fc-650ae3c8fae5">
 
 * Allow camera and motion sensor use when prompted.
+* Now your application should load and you can augment your environment with a relaxing forest scene. 
 
-Now your application should load and you can augment your environment with a relaxing forest scene. 
+#### Mixed Reality Headset
+If you have a mixed reality headset such as Meta Quest 3 you can also use it for the application.
+
+* Turn on your headset and put it on.
+* Open the Browser and navigate to 8thwall.com.
+* Sign in to your account.
+* Go to your Project and select the created project.
+* Click on the link for your project.
+* The experience opens, click on _"Enter AR"_.
+* Now you should be in the forest scene.
+
+
+
 
