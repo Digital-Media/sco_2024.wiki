@@ -221,7 +221,7 @@ We also want to include audio to our application.
 * Your file should open automatically in the Code Editor.
 * Copy and paste the following code into the file.
 
-```
+```javascript
 import * as ecs from '@8thwall/ecs'
 
 ecs.registerComponent({
