@@ -314,7 +314,7 @@ Now, we are ready to publish our application so we and others can try it out.
 
 
 ### Step 10 - Try out your application
-Congratulations for coming so far. Now we harvest the fruits of our hard work and try our the application.
+Now, we harvest the fruits of our hard work and try our the application.
 
 #### Smartphone
 * In Niantic Studio click on the burger menu button (top right corner).
@@ -338,5 +338,5 @@ If you have a mixed reality headset such as Meta Quest 3 you can also use it for
 * Now you should be in the forest scene.
 
 ***
-
+## Congratulations
 I hope you enjoyed creating this little Augmented Reality experience and got exited to try out more spatial computing recipes. You can be proud of yourself. Maybe show the application to some of your friends.
