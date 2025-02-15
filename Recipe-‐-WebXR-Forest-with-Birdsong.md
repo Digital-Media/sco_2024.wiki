@@ -278,7 +278,8 @@ ecs.registerComponent({
   },
   remove: (world, component) => {
   },
-})```
+})
+```
 
 #### Add component to bird object
 * Select your bird object in the Hierarchy.
