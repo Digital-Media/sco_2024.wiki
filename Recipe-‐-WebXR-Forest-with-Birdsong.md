@@ -288,14 +288,13 @@ ecs.registerComponent({
 * Set the UI Element for "Screen Ref".
 * Set the play.png for "Image Play".
 * Set the pause.png for "Image Pause".
-<image src="https://github.com/user-attachments/assets/5467bfb2-e29d-4ed5-a05f-cd4d80cb8645">
-
 
 #### Testing in the Simulator
 * Click on _"Build"_ and refresh the Simulator.
 * Now, you should hear the birdsong.
 * You can pause it by clicking on the pause icon in front of the bird board.
 * Then you can click the play icon to hear the audio again.
+<image src="https://github.com/user-attachments/assets/5467bfb2-e29d-4ed5-a05f-cd4d80cb8645">
 
 
 ### Step 9 - Publish the application
