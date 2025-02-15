@@ -20,7 +20,8 @@ This recipe shows you how to set up a Web Extended Reality (WebXR) application w
 ## Instructions
 ### Step 1 - Scan the bird board
 In the application the user stands in front of a bird board in the forest. To create a realistic 3d model of a bird board we are scanning a real object with Niantic's Scaniverse app. In the park of the town Hagenberg im Mühlkreis in Upperaustria stands a perfect bird board for our use case. Maybe you also have a similar one near you. If not you can also scan other appropriate objects for our scene such as a bush or a bench.
-<image src="https://github.com/user-attachments/assets/b2c32207-1fa6-430c-bf40-5bdef310dc1e" width="50%" height="50%">
+
+<image src="https://github.com/user-attachments/assets/b2c32207-1fa6-430c-bf40-5bdef310dc1e" width="40%" height="40%">
 
 * Stand in front of the object you want to scan.
 * Open the Scaniverse mobile app on your smartphone.
@@ -32,12 +33,12 @@ In the application the user stands in front of a bird board in the forest. To cr
 * Walk at least two times around the object to collect enough data and capture it from multiple angles. 
 * To stop the scanning process tap the _red circle_ again.
 * Select the Processing Mode _"Detail"_.
-<image src="https://github.com/user-attachments/assets/a6f16fea-ee7e-43c9-bac0-0382dce77b36" width="50%" height="50%">
+<image src="https://github.com/user-attachments/assets/a6f16fea-ee7e-43c9-bac0-0382dce77b36" width="40%" height="40%">
 
 * The data processing starts. It might take a couple of minutes to create the mesh. Keep the app open while processing.
 * _"Save"_ your mesh.
 * Tab on _"Share"_ at the bottom right corner.
-<image src="https://github.com/user-attachments/assets/8b2ab449-a2c4-482d-a615-89ea048e0fb8" width="50%" height="50%">
+<image src="https://github.com/user-attachments/assets/8b2ab449-a2c4-482d-a615-89ea048e0fb8" width="40%" height="40%">
  
 * Select _"Export Model"_.
 * Select _"GLB"_.
@@ -54,6 +55,7 @@ Since the scanned 3d object has some holes in the center due to too little contr
 
 ### Step 3 - Clean the scanned 3D object in Blender
 For WebXR applications, it is important that the application is not too big so that it loads fast and runs smoothly. Therefore, it is a good idea to delete unnecessary data points from the scanned 3D object.
+
 #### Note
 See this [page](https://docs.blender.org/manual/en/latest/editors/3dview/navigate/navigation.html) to learn how to navigate the 3D scene in Blender.
 
@@ -65,6 +67,7 @@ See this [page](https://docs.blender.org/manual/en/latest/editors/3dview/navigat
 * Select your scanned 3D object and click on _"Import glTF 2.0"_.
 <image src="https://github.com/user-attachments/assets/c38eab45-0755-41a6-b8a6-cef1798ec326">
 
+#### Delete unnecessary vertices
 * Ensure the object is selected in the scene, it should have an orange border. If not click on it.
 * Switch from _"Object Mode"_ to _"Edit Mode"_ (top left corner).
 * Select the area you want to delete (Hold left mouse key and drag over the area).
@@ -72,8 +75,22 @@ See this [page](https://docs.blender.org/manual/en/latest/editors/3dview/navigat
 <image src="https://github.com/user-attachments/assets/c4783a6d-c5f8-4c07-9fa6-adb41fdd8f23">
 
 * Delete all unnecessary Vertices so that only the bird board remains.
+
+#### Add Modifier
+* To make the storage amount of the object even smaller we can add a Modifier.
+* Ensure you are in "Object Mode".
+* Click on the the small blue spanner symbol in the Properties Editor (on the right side).
+* Click on _"Add Modifier"_, select _"Generate"_, select _"Decimate"_.
+<image src="https://github.com/user-attachments/assets/d928f032-1b19-4969-b0ff-fa6578602714">
+
+* Set the Ratio down, from 1.0 maybe to 0.5. See how the Face Count goes down.
+* Click on the dropdown menu and select _"Apply"_.
+<image src="https://github.com/user-attachments/assets/bcce4196-96fe-4de9-a432-7988c6cd8f56">
+
+#### Export the object
 * Click on _"File"_ in the Topbar. Select _"Export"_. Select _"glTF 2.0 (.glb/.gltf)"_.
 <image src="https://github.com/user-attachments/assets/ffd281e8-e64a-4665-8720-bb2cf861b20a">
+
 * Select a file destination for saving. Give your file an appropriate name like "Bird_board.glb". And click on _"Export glTF 2.0"_.
 
 ### Step 4 - Download 3D objects and mp3 birdsong
