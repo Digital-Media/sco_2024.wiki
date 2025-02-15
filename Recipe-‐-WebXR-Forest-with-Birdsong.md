@@ -59,6 +59,7 @@ For WebXR applications, it is important that the application is not too big so t
 #### Note
 See this [page](https://docs.blender.org/manual/en/latest/editors/3dview/navigate/navigation.html) to learn how to navigate the 3D scene in Blender.
 
+#### Create new Blender project
 * Download the scanned 3D object from Step 1 to your Computer.
 * Open Blender on your Computer.
 * Create a new _"General"_ file.
@@ -93,6 +94,7 @@ See this [page](https://docs.blender.org/manual/en/latest/editors/3dview/navigat
 
 * Select a file destination for saving. Give your file an appropriate name like "Bird_board.glb". And click on _"Export glTF 2.0"_.
 
+
 ### Step 4 - Download 3D objects and mp3 birdsong
 To create a relaxing forest scene we download appropriate free 3D objects such as tree, flower, mushroom, and bird from poly.pizza. Additionally we need a mp3 birdsong file.
 
@@ -107,6 +109,7 @@ To create a relaxing forest scene we download appropriate free 3D objects such a
 * [Bird](https://poly.pizza/m/3rTjKefT184)
 
 * You can also browse for other 3D object and sound files if you want.
+
 
 ### Step 5 - Create new 8thWall project.
 8thWall is a pioneering company in the field of augmented reality, it is part of Niantic, the creators of Pokémon GO. They offer a powerful WebXR development platform that enables extended reality experiences directly in a web browser, without requiring users to install an app. Built with JavaScript and Three.js, it allows developers to create immersive XR applications that work across iOS, Android, desktop devices, and XR headsets. They also offer cloud-based hosting and easy deployment. In summer 2024 they released Niantic Studio a visual editor and web gaming engine which we will use for our project.
@@ -126,8 +129,10 @@ To create a relaxing forest scene we download appropriate free 3D objects such a
 
 #### Overview Niantic Studio
 <image src="https://github.com/user-attachments/assets/e37fff0c-ea7f-4d06-bf01-5f7c3b3fe392">
+
 #### Navigate Scene
 <image src="https://github.com/user-attachments/assets/c7f9c219-9776-4eb7-bb24-094a4b8206bd">
+
 
 ### Step 6 - Upload 3D objects, photo, and mp3 file
 * Click on the _"+"_ Button in the Assets area.
