@@ -1,4 +1,6 @@
-<video src="https://github.com/user-attachments/assets/99c350f1-68f3-4e5e-b75b-45511473cb96">
+<video controls>
+  <source src="https://github.com/user-attachments/assets/99c350f1-68f3-4e5e-b75b-45511473cb96" type="video/mp4">
+</video>
 
 This recipe shows you how to set up a Web Extended Reality (WebXR) application where the user augments their environment with a relaxing forest with calming birdsong. 
 
