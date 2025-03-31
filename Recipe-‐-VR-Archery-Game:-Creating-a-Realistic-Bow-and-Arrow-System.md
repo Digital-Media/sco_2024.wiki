@@ -1,5 +1,3 @@
-# Recipe ‐ VR Archery Game: Creating a Realistic Bow and Arrow System
-
 ## Overview
 
 This guide will walk you through creating a **VR Archery Game** in Unity, where players can use a bow to shoot arrows at targets. The bowstring will be interactive, arrows will behave realistically, and targets will respond to hits. This guide is designed for beginners, providing step-by-step instructions with **no prior Unity or coding experience required**.
