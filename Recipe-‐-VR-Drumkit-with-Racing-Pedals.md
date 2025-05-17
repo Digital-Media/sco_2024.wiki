@@ -1,14 +1,14 @@
-description of what to expect from the prototype.
+This recipe describes how to build a VR drum kit using the Meta Quest 2 headset, where hand gestures serve as virtual drumsticks, and Thrustmaster T-LCM racing pedals dynamically control the bass drum and hi-hat sounds.
 
 # Requirements
 
-## Hardware
+### Hardware
 * PC/Laptop (Windows based)
 * Meta quest 2
 * Racing Pedals: Thrustmaster T-LCM
 * Hex wrench (optional, for fine-tuning the pedals)
 
-## Software
+### Software
 * Unity Version 2023.x LTS
 
 
