@@ -13,7 +13,11 @@ This recipe describes how to build a VR drum kit using the Meta Quest 2 headset,
 
 
 # Installation & Setup
-
+## Meta/Occulus
+skip this step and jump to
+## Unity 
+skip this step and jump to
+## Create New Unity Project
 
 # Asset Import
 
