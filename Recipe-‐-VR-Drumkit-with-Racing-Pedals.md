@@ -22,7 +22,8 @@ skip this step and jump to
 # Asset Import
 
 # Implementation
-
+## Controller Interaction
+## Pedals
 # Demo Results
 
 # Reference Links
