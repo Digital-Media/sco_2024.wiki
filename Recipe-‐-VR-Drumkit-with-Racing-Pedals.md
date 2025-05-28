@@ -1,29 +1,63 @@
-This recipe describes how to build a VR drum kit using the Meta Quest 2 headset, where hand gestures serve as virtual drumsticks, and Thrustmaster T-LCM racing pedals dynamically control the bass drum and hi-hat sounds.
+This recipe describes how to build a VR drum kit using the Meta Quest 2 headset, where the controllers are virtual drumsticks, and Thrustmaster T-LCM racing pedals dynamically control the bass drum and hi-hat sounds.
 
 # Requirements
 
 ### Hardware
-* PC/Laptop (Windows based)
+* VR-ready PC/Laptop (Windows based)
 * Meta quest 2
 * Racing Pedals: Thrustmaster T-LCM
 * Hex wrench (optional, for fine-tuning the pedals)
 
 ### Software
-* Unity Version 2022.3.59f1 LTS (higher than 2022.3)
+* Unity Version 2022.3.X LTS (tested with 2022.3.59f1 LTS)
+* Meta XR SDK
+* Android Build Support for Unity
 
 
 # Installation & Setup
 ## Meta/Occulus
-skip this step and jump to
+_skip this step and jump to_
+
+1. 
+2. Enable Developer Mode on your Quest via the Meta app
+3. Connect Quest via USB cable
+
 ## Unity 
-skip this step and jump to
+_skip this step and jump to_
+
+
 ## Create New Unity Project
+1. Create a new Unity 3D project using Unity version 2022.3.x LTS
+(confirmed working with 2022.3.59f1 LTS)
+
+2. Enable XR Plugin Management
+* Go to Edit > Project Settings > XR Plugin Management
+* Under the Android tab, enable Meta XR support
+
+3. Install Meta XR SDK via Package Manager
+* Open Window > Package Manager
+* Install Meta XR All-in-One SDK
+
+4. Adjust Build Settings
+* Go to File > Build Settings → Select Android, then click Switch Platform
+* Player Settings > Other Settings → Minimum API Level: 29
+* Target Architecture: ARM64 only
+* Scripting Backend: IL2CPP
+
+5. Add XR Origin (VR Rig)
+* Menu: GameObject > XR > XR Origin (VR)
+
+
 
 # Asset Import
 
 # Implementation
 ## Controller Interaction
+
+## Audio
+
 ## Pedals
+
 # Demo Results
 
 # Reference Links
