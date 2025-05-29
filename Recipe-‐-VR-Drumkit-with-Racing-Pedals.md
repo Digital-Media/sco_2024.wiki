@@ -1,4 +1,4 @@
-This recipe describes how to build a VR drum kit using the Meta Quest 2 headset, where the controllers are virtual drumsticks, and Thrustmaster T-LCM racing pedals dynamically control the bass drum and hi-hat sounds.
+This recipe describes how to build a VR drum kit using the Meta Quest 2 headset, where the controllers are virtual drumsticks, and Thrustmaster T-LCM racing pedals control the bass drum and hi-hat sounds.
 
 # Requirements
 
@@ -27,36 +27,66 @@ _skip this step and jump to_
 
 
 ## Create New Unity Project
-1. Create a new Unity 3D project using Unity version 2022.3.x LTS
+
+Create a new Unity 3D project using Unity version 2022.3.x LTS
 (confirmed working with 2022.3.59f1 LTS)
-
-2. Enable XR Plugin Management
-* Go to Edit > Project Settings > XR Plugin Management
-* Under the Android tab, enable Meta XR support
-
-3. Install Meta XR SDK via Package Manager
-* Open Window > Package Manager
-* Install Meta XR All-in-One SDK
-
-4. Adjust Build Settings
-* Go to File > Build Settings → Select Android, then click Switch Platform
-* Player Settings > Other Settings → Minimum API Level: 29
-* Target Architecture: ARM64 only
-* Scripting Backend: IL2CPP
-
-5. Add XR Origin (VR Rig)
-* Menu: GameObject > XR > XR Origin (VR)
-
-
 
 # Asset Import
 
 # Implementation
 ## Controller Interaction
 
+## Drum Triggerzones
+This section explains how to implement interactive trigger areas for the toms and cymbals in the VR drum set. Each trigger represents a surface that reacts when hit by the virtual drumsticks.
+
+
+All upper drum elements are organized under a parent GameObject named _**DrumSetTrigger**_. Each individual drum element (e.g. toms, crash cymbal, ride cymbal) is represented by a dedicated child GameObject:
+
+* TomHighTrigger
+* TomMidTrigger
+* TomLowTrigger
+* CrashTrigger
+* RideTrigger
+* CymbalTrigger
+
+These objects serve only as interaction zones and do not include visible geometry. The visual models of the drums and cymbals are placed separately in the scene.
+
+
 ## Audio
 
 ## Pedals
+
+The base drum and HiHat in this setup are triggered using external USB pedals. This section explains how to bind the pedal using Unity’s Input System and trigger the drum sound accordingly.
+
+**1. Identify the Pedal Axis**
+
+Before creating an input binding in Unity, check which physical pedal maps to which axis:
+* Go to https://gamepad-tester.com in a browser.
+* Press each pedal and observe which axis value changes.
+* Note the axis (e.g. Axis 0 or Brake) that corresponds to the pedal you want to use for the base drum and a second one for the hihat.
+
+**2. Create an Input Action**
+
+In Unity, create a new Input Actions asset in the Project window:
+* Right-click → Create > Input Actions → name it PedalControls.inputactions.
+* Double-click the asset to open the Input Actions editor.
+* Add a new Action Map, Name: Pedals
+* Add new Actions to the Pedals map, Name: BaseDrum and Name: HiHat
+* Action Type: Value
+* Control Type: Axis
+* Add a Binding, Click the + icon → Add Binding
+* Click Listen, then press the pedal you want to use e.g. for the base drum
+
+Unity will automatically assign the correct axis (e.g. <Gamepad>/rightTrigger or <Gamepad>/axis5).
+
+Copy each path and save the asset.
+
+**3. Read the Pedal Value in Script**
+
+Create a script that reads the pedal value and triggers the base drum if the axis value passes a threshold. The following example will also create a small menu in unity's inspector to adjust the threshold sensitivity to your liking.
+
+`code text`
+
 
 # Demo Results
 
