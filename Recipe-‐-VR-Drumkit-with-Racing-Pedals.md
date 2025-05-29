@@ -2,17 +2,17 @@ This recipe describes how to build a VR drum kit using the Meta Quest 2 headset,
 
 # Requirements
 
-### Hardware
+## Hardware
 * VR-ready PC/Laptop (Windows based)
 * Meta quest 2
 * Racing Pedals: Thrustmaster T-LCM
 * Hex wrench (optional, for fine-tuning the pedals)
 
-### Software
+## Software
 * Unity Version 2022.3.X LTS (tested with 2022.3.59f1 LTS)
 * Meta XR SDK
-* Android Build Support for Unity
-
+* optional: blender or similar software to edit 3D models/.fbx files
+* optional: audacity, cubase or similar audio software to edit sounds
 
 # Installation & Setup
 ## Meta/Occulus
@@ -36,6 +36,33 @@ Create a new Unity 3D project using Unity version 2022.3.x LTS
 # Implementation
 ## Controller Interaction
 
+The latest version of the Meta XR SDK (May 2025) provides preconfigured Building Blocks for controller tracking, which handle hand/controller movement and input without extra setup. We take advantage of this and simply attach drumsticks to the appropriate controller anchors.
+
+No scripting or tracking configuration is needed.
+
+---
+
+
+
+**X. Attach the Drumsticks**
+
+* Create or import your stick model (e.g. a `.fbx`)
+* Drag the stick object into the corresponding controller anchor:
+   - `Drumstick_L` → under `LeftControllerAnchor`
+   - `Drumstick_R` → under `RightControllerAnchor`
+* Adjust the stick’s position and rotation so that it appears naturally held in VR
+
+**4. Add Physics Components**
+
+To enable collision with drum trigger zones, add the following to both stick objects:
+
+   - `Capsule Collider` and align it with the stick length
+   - `Rigidbody` and set to `isKinematic = true`
+   - also under `Rigidbody` uncheck `use gravity`
+   - Create a new tag `DrumStick` and assign it in the inspector to both drumsticks objects. This will help your logic when coding later.
+
+
+
 ## Drum Triggerzones
 This section explains how to implement interactive trigger areas for the toms and cymbals in the VR drum set. Each trigger represents a surface that reacts when hit by the virtual drumsticks.
 
@@ -44,7 +71,7 @@ There are (more than) two ways to set up the interactive hit zones for each drum
 - If you want a quick working version using placeholder objects and automatic collider assignment, skip ahead to the [Just Make It Work (Fast Track)](#just-make-it-work-fast-track) section.
 - If you prefer full control and want to manually position and configure everything, start here with the [Manual Setup](#manual-setup) below.
 
-## Manual Setup
+### Manual Setup
 
 This method gives you full control over the placement, size, and naming of all trigger zones. It is especially useful if you want a clean scene structure and reduce code.
 
@@ -83,7 +110,7 @@ If needed, assign a tag like DrumTrigger to all trigger objects for filtering in
 
 ---
 
-## Just Make It Work (Fast Track)
+### Just Make It Work (Fast Track)
 
 This method uses visible placeholder spheres that you can move and see in the Scene view. A script will automatically assign colliders to these objects, saving setup time.
 
