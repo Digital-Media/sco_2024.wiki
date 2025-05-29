@@ -39,17 +39,83 @@ Create a new Unity 3D project using Unity version 2022.3.x LTS
 ## Drum Triggerzones
 This section explains how to implement interactive trigger areas for the toms and cymbals in the VR drum set. Each trigger represents a surface that reacts when hit by the virtual drumsticks.
 
+There are (more than) two ways to set up the interactive hit zones for each drum surface:
 
-All upper drum elements are organized under a parent GameObject named _**DrumSetTrigger**_. Each individual drum element (e.g. toms, crash cymbal, ride cymbal) is represented by a dedicated child GameObject:
+- If you want a quick working version using placeholder objects and automatic collider assignment, skip ahead to the [Just Make It Work (Fast Track)](#just-make-it-work-fast-track) section.
+- If you prefer full control and want to manually position and configure everything, start here with the [Manual Setup](#manual-setup) below.
 
-* TomHighTrigger
-* TomMidTrigger
-* TomLowTrigger
-* CrashTrigger
-* RideTrigger
-* CymbalTrigger
+## Manual Setup
 
-These objects serve only as interaction zones and do not include visible geometry. The visual models of the drums and cymbals are placed separately in the scene.
+This method gives you full control over the placement, size, and naming of all trigger zones. It is especially useful if you want a clean scene structure and reduce code.
+
+**1. Create a parent container**
+
+* In the **Hierarchy**, right-click → `Create Empty`
+* Rename it to `DrumSetTrigger`
+
+This object will hold all the individual trigger elements.
+
+**2. Add a trigger object**
+
+* Right-click on `DrumSetTrigger` → `Create Empty`
+* Rename the object (e.g. `CrashTrigger`, `TomHighTrigger`, etc.)
+* In the **Inspector**, click `Add Component` → choose a `Box Collider`, `Sphere Collider`, or `Capsule Collider`
+* Enable **Is Trigger** in the collider component
+* Adjust the transform and collider dimensions so that it matches the hit zone of the corresponding drum surface
+
+**3. Repeat for each surface**
+
+Create a new child under `DrumSetTrigger` for every interactive part of the drum set and add the above components to each of them, e.g.:
+
+- `TomHighTrigger`
+- `TomMidTrigger`
+- `TomLowTrigger`
+- `CrashTrigger`
+- `RideTrigger`
+- `HiHatTrigger`
+- `SnareTrigger`
+
+Each of these will be used to detect hits from the virtual sticks.
+
+_Note:_ 
+Do not add any Mesh Renderer or Mesh Filter. These objects will be invisible in play mode.
+If needed, assign a tag like DrumTrigger to all trigger objects for filtering in code.
+
+---
+
+## Just Make It Work (Fast Track)
+
+This method uses visible placeholder spheres that you can move and see in the Scene view. A script will automatically assign colliders to these objects, saving setup time.
+
+**1. Create a parent container**
+
+* In the Hierarchy, right-click → `Create Empty`
+* Rename it to `DrumSetTrigger`
+
+**2. Add visual spheres as placeholders**
+
+* Right-click on `DrumSetTrigger` → `3D Object > Sphere`
+* Rename it (e.g. `TomLowSphere`, `CrashSphere`, etc.)
+* Scale the sphere to match the desired hit area (e.g. X: 0.3, Y: 0.1, Z: 0.3)
+* Copy + Paste + Adjust Sphere for every other interactive drum element
+
+_Note:_ 
+Use pink/untextured materials so the objects stand out clearly for debugging.
+Once testing is complete, you can optionally delete the spheres or disable their renderers.
+
+3. Run the collider assignment script
+
+The script will add a `Capsule Collider` (or any other collider type you choose) to each sphere in the `DrumSetTrigger` hierarchy.
+
+> This script will:
+> - Loop through all child objects of `DrumSetTrigger`
+> - Check for missing colliders
+> - Add and configure a collider if needed
+> - Optionally set "Is Trigger" to true automatically
+
+
+
+
 
 
 ## Audio
@@ -61,15 +127,15 @@ The base drum and HiHat in this setup are triggered using external USB pedals. T
 **1. Identify the Pedal Axis**
 
 Before creating an input binding in Unity, check which physical pedal maps to which axis:
-* Go to https://gamepad-tester.com in a browser.
-* Press each pedal and observe which axis value changes.
-* Note the axis (e.g. Axis 0 or Brake) that corresponds to the pedal you want to use for the base drum and a second one for the hihat.
+* Go to https://gamepad-tester.com in a browser
+* Press each pedal and observe which axis value changes
+* Note the axis (e.g. Axis 0 or Brake) that corresponds to the pedal you want to use for the base drum and a second one for the hihat
 
 **2. Create an Input Action**
 
 In Unity, create a new Input Actions asset in the Project window:
-* Right-click → Create > Input Actions → name it PedalControls.inputactions.
-* Double-click the asset to open the Input Actions editor.
+* Right-click → Create > Input Actions → name it PedalControls.inputactions
+* Double-click the asset to open the Input Actions editor
 * Add a new Action Map, Name: Pedals
 * Add new Actions to the Pedals map, Name: BaseDrum and Name: HiHat
 * Action Type: Value
