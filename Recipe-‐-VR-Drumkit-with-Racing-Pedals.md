@@ -108,6 +108,9 @@ _Note:_
 Do not add any Mesh Renderer or Mesh Filter. These objects will be invisible in play mode.
 If needed, assign a tag like DrumTrigger to all trigger objects for filtering in code.
 
+![image](https://github.com/user-attachments/assets/134c1fae-8b95-4205-98dc-36185575c0cb)
+
+
 ---
 
 ### Just Make It Work (Fast Track)
@@ -129,6 +132,9 @@ This method uses visible placeholder spheres that you can move and see in the Sc
 _Note:_ 
 Use pink/untextured materials so the objects stand out clearly for debugging.
 Once testing is complete, you can optionally delete the spheres or disable their renderers.
+
+![triggerzones2](https://github.com/user-attachments/assets/1ca58190-a555-40ff-907e-d5ab2ddfb00c)
+
 
 3. Run the collider assignment script
 
