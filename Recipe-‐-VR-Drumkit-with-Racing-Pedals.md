@@ -41,18 +41,34 @@ The latest version of the Meta XR SDK (May 2025) provides preconfigured Building
 No scripting or tracking configuration is needed.
 
 ---
+**1. Add Meta XR Camera Rig**
 
+Add the `[BuildingBlock] Camera Rig` from the Meta XR SDK to your scene, it already contains
 
+- A working XR Origin with tracking space
+- Anchors for hands, controllers and VR-eyes
+- Full controller tracking, preconfigured for Meta Quest
 
-**X. Attach the Drumsticks**
+You can find it under:  
+`Meta XR Tools > BuildingBlocks > [BuildingBlock] Camera Rig`
+
+Once in the scene, expand it and locate the anchor structure
+
+![image](https://github.com/user-attachments/assets/19c26a48-bab7-4828-b76d-2c8f3d3380ec)
+
+**2. Attach the Drumsticks**
 
 * Create or import your stick model (e.g. a `.fbx`)
 * Drag the stick object into the corresponding controller anchor:
    - `Drumstick_L` → under `LeftControllerAnchor`
    - `Drumstick_R` → under `RightControllerAnchor`
 * Adjust the stick’s position and rotation so that it appears naturally held in VR
+* Disable or delete all other children in this layer, otherwise the sticks will also follow the hands.
 
-**4. Add Physics Components**
+![image](https://github.com/user-attachments/assets/fdf9d57e-59f0-43eb-8e39-7a68d80c0110)
+
+
+**3. Add Physics Components**
 
 To enable collision with drum trigger zones, add the following to both stick objects:
 
@@ -188,6 +204,13 @@ Create a script that reads the pedal value and triggers the base drum if the axi
 
 
 # Demo Results
+
+
+https://github.com/user-attachments/assets/2cd376ff-c1b6-432d-a69c-72d46995d2e2
+
+
+
+
 
 # Reference Links
 * original drum set model: https://www.blenderkit.com/asset-gallery-detail/20c82067-48ac-498f-9459-2f3c1cee5607/
