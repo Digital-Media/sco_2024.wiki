@@ -10,28 +10,65 @@ This recipe describes how to build a VR drum kit using the Meta Quest 2 headset,
 
 ## Software
 * Unity Version 2022.3.X LTS (tested with 2022.3.59f1 LTS)
-* Meta XR SDK
+* Meta XR All-in-One SDK
 * optional: blender or similar software to edit 3D models/.fbx files
 * optional: audacity, cubase or similar audio software to edit sounds
 
 # Installation & Setup
-## Meta/Occulus
-_skip this step and jump to_
 
-1. 
-2. Enable Developer Mode on your Quest via the Meta app
-3. Connect Quest via USB cable
+This project supports two different setups depending on your hardware and goals.
 
-## Unity 
-_skip this step and jump to_
+1. **Standalone (Android build)** 
+* for playing directly on Meta Quest  
+* great for simple controller-based drumming
+* pedals not supported
+  
+2. **PC-VR (Windows build with Meta Quest Link)** 
+* for full setup with pedals  
+* required if you're using USB pedals or other PC peripherals
+
+**For both versions you need to:**
+
+- put your Quest into **Developer Mode** and connect via Meta Quest Link Desktop App
+- download the Meta XR All-in-One SDK: https://assetstore.unity.com/packages/tools/integration/meta-xr-all-in-one-sdk-269657
+- use Unity version 2022.3.x LTS (confirmed working with 2022.3.59f1 LTS)
+- Open Unity Hub and create a new **Universal 3D** project
+
+## Android Build
+
+1. Switch platform to **Android**
+   `File → Build Settings → Android → Switch Platform`
+2. Install XR Plug-in Management:
+   `Edit → Project Settings → XR Plug-in Management`
+3. Enable **Meta XR** under Android
+4. Go to `Player Settings → Other Settings` and set
+   - Minimum API Level: 32
+   - Scripting Backend: IL2CPP
+   - Target Architectures: ARM64
 
 
-## Create New Unity Project
+## Windows Build (full set)
 
-Create a new Unity 3D project using Unity version 2022.3.x LTS
-(confirmed working with 2022.3.59f1 LTS)
+1. Keep the platform as **PC, Mac & Linux Standalone** in Unity.
+2. Install XR Plug-in Management:
+   `Edit → Project Settings → XR Plug-in Management`
+3. Enable **Oculus** under Desktop Version
 
 # Asset Import
+
+To get started quickly, here are 3D assets for a complete drumset, including a room and floor. 
+https://drive.google.com/drive/folders/1K155Vs1DyMEJ_5A8IoHp_cAvBAsRVsMH?usp=drive_link
+
+These models are not required for the technical setup, but they offer:
+
+- Proper scaling and alignment
+- Optimized polygon count for VR performance
+- something "to show" from the very beginning of your project
+
+You are free to use any other drumset model or even simple geometric shapes instead. The interactive functionality will later rely only on trigger colliders, not the visual models themselves.
+The original sources of these models are credited under [Reference Links](#reference-links).
+
+
 
 # Implementation
 ## Controller Interaction
@@ -58,7 +95,7 @@ Once in the scene, expand it and locate the anchor structure
 
 **2. Attach the Drumsticks**
 
-* Create or import your stick model (e.g. a `.fbx`)
+* Create or import your stick model from the link above (e.g. a `.fbx`)
 * Drag the stick object into the corresponding controller anchor:
    - `Drumstick_L` → under `LeftControllerAnchor`
    - `Drumstick_R` → under `RightControllerAnchor`
@@ -218,5 +255,6 @@ https://github.com/user-attachments/assets/2cd376ff-c1b6-432d-a69c-72d46995d2e2
 * floor material (wood): https://www.blenderkit.com/asset-gallery-detail/0eef2ff0-af3c-4f9d-85e7-2e4d0fc42bc2/
 * wall material (concrete): https://www.blenderkit.com/asset-gallery-detail/2e5dd122-1c7a-40a5-b106-96369b076461/
 * carpet: https://www.blenderkit.com/asset-gallery-detail/6e553db3-0fda-4feb-ba60-bf15bf40a97c/
-* 
+
+Please refer to the individual licenses on each platform if you plan to reuse these assets in other projects. The versions used here were adapted for educational and non-commercial use.
 
