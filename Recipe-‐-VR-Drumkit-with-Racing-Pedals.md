@@ -18,7 +18,7 @@ This recipe describes how to build a VR drum kit using the Meta Quest 2 headset,
 
 This project supports two different setups depending on your hardware and goals.
 
-1. **Standalone (Android build)** 
+1. **Standalone Headset (Android build)** 
 * for playing directly on Meta Quest  
 * great for simple controller-based drumming
 * pedals not supported
@@ -49,7 +49,7 @@ This project supports two different setups depending on your hardware and goals.
 
 ## Windows Build (full set)
 
-1. Keep the platform as **PC, Mac & Linux Standalone** in Unity.
+1. Keep the platform as **PC, Mac & Linux** in Unity.
 2. Install XR Plug-in Management:
    `Edit → Project Settings → XR Plug-in Management`
 3. Enable **Oculus** under Desktop Version
@@ -114,8 +114,6 @@ To enable collision with drum trigger zones, add the following to both stick obj
    - also under `Rigidbody` uncheck `use gravity`
    - Create a new tag `DrumStick` and assign it in the inspector to both drumsticks objects. This will help your logic when coding later.
 
-## Audio
-
 ## Drum Triggerzones
 This section explains how to implement interactive trigger areas for the toms and cymbals in the VR drum set. Each trigger represents a surface that reacts when hit by the virtual drumsticks.
 
@@ -179,7 +177,7 @@ This method uses visible placeholder spheres that you can move and see in the Sc
 
 * Right-click on `DrumSetTrigger` → `3D Object > Sphere`
 * Rename it (e.g. `TomLowSphere`, `CrashSphere`, etc.)
-* Scale the sphere to match the desired hit area (e.g. X: 0.3, Y: 0.1, Z: 0.3)
+* Scale the sphere to match the desired hit area
 * Copy + Paste + Adjust Sphere for every other interactive drum element
 
 _Note:_ 
@@ -193,7 +191,7 @@ Once testing is complete, you can optionally delete the spheres or disable their
 
 Use this Editor script to automatically generate trigger colliders for all drum parts based on their child spheres. Create a folder called `Editor` inside your `Assets` folder, if it doesn't exist. You will see a new menu item in Unity's Toolbar: Tools → Generate Drum Trigger Colliders
 
-This script only works in the Unity Editor. Do not include it in builds!
+This script only works in the Unity Editor! Do not include it in builds!
 
 This script will:
 - find all GameObjects ending with `"Sphere"`
@@ -262,15 +260,38 @@ public class DrumTriggerGenerator : EditorWindow
 
 ```
 
-### Skript for Drum Controls
+## Audio
+In the same folder as for the assets above, you can also find audio samples for each element of the drumset. They were modified from the original source using cubase. Here are the exported .wav files that come at 44.000 Hz and 16-bit.
+https://drive.google.com/drive/folders/1K155Vs1DyMEJ_5A8IoHp_cAvBAsRVsMH?usp=drive_link
+
+Each drum element comes with three sound files to simulate different hit intensities (e.g., soft / medium / hard). This allows for a more realistic playing experience, especially when mapped to varying input velocities.
+
+* Create a folder in your project 
+   `Assets/Audio/Drums`
+
+* Drag all `.wav` files from the drive link into this folder
+* Select the files and check their import settings in the Inspector
+   - Load Type: Decompress on Load
+   - Compression Format: PCM
+   - Sample Rate Setting: Preserve
+* On each drum GameObject
+   - Add an `AudioSource` component: `Inspector → Add Component → AudioSource`
+   - Disable **Play on Awake**
+
+The script we will create in the following steps (like `DrumTrigger.cs`) will play sounds using `AudioSource.PlayOneShot()`.
+It will also create an Array in the Inspector that you can fill with the .wav files to your liking.
+
+The original sources of the audio files are credited under [Reference Links](#reference-links).
+
+## Skript for Drum Controls
 
 Use this script to make a drum element (like snare, tom, or cymbal) react to stick collisions and play a sound.
 
-1. Attach this script to every top drum GameObject (e.g. `Snare`, `TomHigh`, `Crash`).
-2. Make sure the object has:
+* Attach this script to every top drum GameObject (e.g. `Snare`, `TomHigh`, `Crash`).
+* Make sure the object has:
    - A **Collider** component (set `Is Trigger = true`)
    - An **AudioSource** component
-3. Tag the VR stick(s) as `"DrumStick"`
+* Tag the VR stick(s) as `"DrumStick"`
 
 What this skript does:
 - Plays a **random AudioClip** from the assigned array when hit by a stick
@@ -348,7 +369,9 @@ public class TestModeManager : MonoBehaviour
 }
 ```
 
+Each of your upper drum set elements should now have the following components in the inspector, on the same layer:
 
+![image](https://github.com/user-attachments/assets/9d5ec26f-7d0f-49c8-8979-f16a1eecf9c2)
 
 
 ## Pedals
