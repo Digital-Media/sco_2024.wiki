@@ -270,10 +270,6 @@ Each drum element comes with three sound files to simulate different hit intensi
    `Assets/Audio/Drums`
 
 * Drag all `.wav` files from the drive link into this folder
-* Select the files and check their import settings in the Inspector
-   - Load Type: Decompress on Load
-   - Compression Format: PCM
-   - Sample Rate Setting: Preserve
 * On each drum GameObject
    - Add an `AudioSource` component: `Inspector → Add Component → AudioSource`
    - Disable **Play on Awake**
@@ -353,7 +349,7 @@ public class DrumTrigger : MonoBehaviour
 ```
 
 Optional, create TestModeManager:
-If `TestModeManager.IsTestMode = true`, you can hit keys to simulate drum hits
+If `TestModeManager.IsTestMode = true`, you can hit keys to simulate drum hits. This may help with debugging.
 - `1` = Snare
 - `2`–`4` = Toms
 - `Q`, `W`, `E` = Crash, Cymbal, Ride
@@ -397,20 +393,259 @@ In Unity, create a new Input Actions asset in the Project window:
 * Add a Binding, Click the + icon → Add Binding
 * Click Listen, then press the pedal you want to use e.g. for the base drum
 
-Unity will automatically assign the correct axis (e.g. <Gamepad>/rightTrigger or <Gamepad>/axis5).
+Unity will automatically assign the correct axis (e.g. <HID::Thrustmaster Sim Pedals>/stick/x or <HID::Thrustmaster Sim Pedals>/stick/y).
 
 Copy each path and save the asset.
 
 **3. Read the Pedal Value in Script**
 
-Create a script that reads the pedal value and triggers the base drum if the axis value passes a threshold. The following example will also create a small menu in unity's inspector to adjust the threshold sensitivity to your liking.
+Create a script that reads the pedal value for the base drum and hihat if the axis value passes a certain threshold.
+
+_Note: This is why it is important to check the axis of the connected pedal device beforehand. Some manufacturers may apply different logic or thresholds to their devices. The positive axis of one pedal may be the opposite one for another pedal in unity._
+
+
+```csharp
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class PedalReader : MonoBehaviour
+{
+    public static PedalReader Instance { get; private set; }
+
+    private InputAction bassDrum;
+    private InputAction hiHat;
+
+    public float KickRaw { get; private set; }
+    public float KickVelocity { get; private set; }
+
+    public float HiHatLevel { get; private set; }     // 0 = open, 1 = closed
+    public float HiHatVelocity { get; private set; }  // positive = closing, negative = opening
+
+    private float lastKick = 0f;
+    private float lastHiHatRaw = 0f;
+
+    void Awake()
+    {
+        if (Instance != null && Instance != this) Destroy(gameObject);
+        Instance = this;
+    }
+
+    void OnEnable()
+    {
+        bassDrum = new InputAction(type: InputActionType.Value, binding: "<HID::Thrustmaster Sim Pedals>/stick/x");
+        hiHat = new InputAction(type: InputActionType.Value, binding: "<HID::Thrustmaster Sim Pedals>/stick/y");
+
+        bassDrum.Enable();
+        hiHat.Enable();
+    }
+
+    void OnDisable()
+    {
+        bassDrum.Disable();
+        hiHat.Disable();
+    }
+
+    void Update()
+    {
+        // Kick
+        float kick = bassDrum.ReadValue<float>();  // -1 to +1
+        KickVelocity = (kick - lastKick) / Time.deltaTime;
+        lastKick = kick;
+        KickRaw = kick;
+
+        // Hi-Hat
+        float rawHat = hiHat.ReadValue<float>();   // +1 (released) bis -1 (pressed)
+        HiHatVelocity = (rawHat - lastHiHatRaw) / Time.deltaTime;
+        lastHiHatRaw = rawHat;
+
+        HiHatLevel = (1f - rawHat) / 2f; // 0 = open, 1 = closed
+    }
+}
+```
 
 
 ## Base Drum
 
+The kick (base drum) is triggered by pressing the assigned pedal fast and deep enough.  
+This section explains how to use the pedal data from `PedalReader.cs` to play a kick sound dynamically.
+
+* Make sure `PedalReader.cs` is present in your scene
+* For setup instructions, see the [Pedals](#pedals) section
+
+1. In your scene, select or create the GameObject representing the kick drum (e.g., `KickDrum`)
+2. Add the following components:
+   - `AudioSource` (disable Play on Awake)
+   - `KickPedalTrigger` (script below)
+3. Assign an appropriate sample (`kick.wav`) to the `kickSample` field in the Inspector
+
+
+- The script uses `PedalReader.Instance.KickRaw` to measure pedal position
+- It calculates how fast the pedal was pressed (`KickVelocity`)
+- If the velocity and depth exceed a defined threshold, a sound is triggered
+- The script prevents retriggering until the pedal is released
+
+_Note:_ You can tweak the threshold values to make the pedal more or less sensitive. If you want to support multiple velocity levels with different samples, use an array of clips and select them by velocity range.
+
+```csharp
+using UnityEngine;
+
+public class KickPedalTrigger : MonoBehaviour
+{
+    public AudioClip kickSample;
+    private AudioSource audioSource;
+    private bool hasTriggered = false;
+
+    [Tooltip("Minimum velocity required to trigger a hit")]
+    public float velocityThreshold = 1.5f;
+
+    [Tooltip("How deep the pedal must be pressed (0 = top, 1 = fully down)")]
+    public float minKickDepth = 0.5f;
+
+    [Tooltip("Pedal must return above this value to allow another hit")]
+    public float resetThreshold = 0.2f;
+
+    void Start()
+    {
+        audioSource = GetComponent<AudioSource>();
+    }
+
+    void Update()
+    {
+        float raw = PedalReader.Instance.KickRaw;
+        float velocity = PedalReader.Instance.KickVelocity;
+        float depth = (raw + 1f) / 2f;
+
+        if (!hasTriggered && velocity > velocityThreshold && depth > minKickDepth)
+        {
+            hasTriggered = true;
+            float volume = Mathf.Clamp01(Mathf.Pow(velocity / 6f, 1.5f));
+            audioSource.PlayOneShot(kickSample, volume);
+        }
+
+        if (hasTriggered && depth < resetThreshold)
+        {
+            hasTriggered = false;
+        }
+    }
+}
+
+```
+
 ## HiHat
 
-`code text`
+The hi-hat consists of two parts:  
+1. The **pedal trigger**, which plays a "chick" sound when the assigned foot pedal is pressed fast enough
+2. The **top trigger**, which plays an open or closed sound when hit with a stick  
+
+For both 
+* Make sure `PedalReader.cs` is active in your scene  
+* For input setup, refer to the [Pedals](#pedals) section
+
+**1. HiHat PedalTrigger**
+
+This script plays a hi-hat "chick" sound when the pedal is closed fast and far enough – without stick interaction.
+
+
+
+```csharp
+using UnityEngine;
+
+public class HiHatPedalTrigger : MonoBehaviour
+{
+    public AudioClip softChick;
+    public AudioClip mediumChick;
+    public AudioClip hardChick;
+
+    private AudioSource audioSource;
+    private bool hasTriggered = false;
+
+    [Tooltip("Minimum velocity required to trigger a chick")]
+    public float velocityThreshold = 1.0f;
+
+    [Tooltip("How deep the pedal must be pressed (0 = open, 1 = fully closed)")]
+    public float minPedalDepth = 0.7f;
+
+    [Tooltip("Pedal must return above this value to allow another trigger")]
+    public float resetThreshold = 0.4f;
+
+    void Start()
+    {
+        audioSource = GetComponent<AudioSource>();
+    }
+
+    void Update()
+    {
+        float raw = PedalReader.Instance.HiHatLevel;
+        float velocity = PedalReader.Instance.HiHatVelocity;
+
+        if (!hasTriggered && velocity > velocityThreshold && raw > minPedalDepth)
+        {
+            hasTriggered = true;
+
+            AudioClip selected = hardChick;
+            if (velocity < 1.5f) selected = softChick;
+            else if (velocity < 3.0f) selected = mediumChick;
+
+            float volume = Mathf.Clamp01(Mathf.Pow(velocity / 5f, 2f));
+            audioSource.PlayOneShot(selected, volume);
+        }
+
+        if (hasTriggered && raw < resetThreshold)
+        {
+            hasTriggered = false;
+        }
+    }
+}
+```
+
+**2. HiHat TopTrigger**
+
+This script plays a sound when the hi-hat is hit with a `DrumStick`. Depending on the pedal position, it chooses between open and closed sounds, and adjusts loudness based on predefined velocity levels. Currently, the hit velocity is hardcoded. You can extend this to use real velocity data based on stick speed or controller movement in future versions.
+
+* Attach this script to the top cymbal or any GameObject with a trigger collider
+* Add an AudioSource component (disable Play on Awake)
+* Assign arrays of open and closed sounds (usually three each)
+
+```csharp
+using UnityEngine;
+
+public class HiHatTriggerTop : MonoBehaviour
+{
+    public AudioClip[] openSounds;
+    public AudioClip[] closedSounds;
+
+    private AudioSource audioSource;
+
+    void Start()
+    {
+        audioSource = GetComponent<AudioSource>();
+    }
+
+    void OnTriggerEnter(Collider other)
+    {
+        Debug.Log("HiHatTrigger was entered by: " + other.name);
+        if (!other.CompareTag("DrumStick")) return;
+
+        float pedal = PedalReader.Instance.HiHatLevel;
+        float vel = 2.5f; // constant simulated velocity
+
+        AudioClip[] selectedSet = pedal < 0.5f ? openSounds : closedSounds;
+        int index = GetLoudnessIndex(vel);
+        AudioClip clip = selectedSet[Mathf.Clamp(index, 0, selectedSet.Length - 1)];
+
+        float volume = Mathf.Clamp01(Mathf.Pow(vel / 5f, 2f));
+        audioSource.PlayOneShot(clip, volume);
+    }
+
+    int GetLoudnessIndex(float velocity)
+    {
+        if (velocity < 1.5f) return 0;
+        else if (velocity < 3.5f) return 1;
+        else return 2;
+    }
+}
+
+```
 
 
 # Demo Results
