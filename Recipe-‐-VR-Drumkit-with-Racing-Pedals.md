@@ -114,7 +114,7 @@ To enable collision with drum trigger zones, add the following to both stick obj
    - also under `Rigidbody` uncheck `use gravity`
    - Create a new tag `DrumStick` and assign it in the inspector to both drumsticks objects. This will help your logic when coding later.
 
-
+## Audio
 
 ## Drum Triggerzones
 This section explains how to implement interactive trigger areas for the toms and cymbals in the VR drum set. Each trigger represents a surface that reacts when hit by the virtual drumsticks.
@@ -191,20 +191,165 @@ Once testing is complete, you can optionally delete the spheres or disable their
 
 3. Run the collider assignment script
 
-The script will add a `Capsule Collider` (or any other collider type you choose) to each sphere in the `DrumSetTrigger` hierarchy.
+Use this Editor script to automatically generate trigger colliders for all drum parts based on their child spheres. Create a folder called `Editor` inside your `Assets` folder, if it doesn't exist. You will see a new menu item in Unity's Toolbar: Tools → Generate Drum Trigger Colliders
 
-> This script will:
-> - Loop through all child objects of `DrumSetTrigger`
-> - Check for missing colliders
-> - Add and configure a collider if needed
-> - Optionally set "Is Trigger" to true automatically
+This script only works in the Unity Editor. Do not include it in builds!
+
+This script will:
+- find all GameObjects ending with `"Sphere"`
+- add a **CapsuleCollider** to the parent object
+- set the collider as a **trigger**
+- use the child sphere’s position and size to place the collider correctly
+
+```csharp
+using UnityEngine;
+using UnityEditor;
+
+public class DrumTriggerGenerator : EditorWindow
+{
+    [MenuItem("Tools/Generate Drum Trigger Colliders")]
+    public static void GenerateTriggerColliders()
+    {
+        int count = 0;
+
+        foreach (Transform obj in GameObject.FindObjectsOfType<Transform>())
+        {
+            if (!obj.name.EndsWith("Sphere")) continue;
+
+            GameObject sphere = obj.gameObject;
+            Transform parent = sphere.transform.parent;
+
+            if (parent == null)
+            {
+                Debug.LogWarning("Sphere " + sphere.name + " has no parent!");
+                continue;
+            }
+
+            // Search for TriggerCollider
+            if (parent.GetComponent<CapsuleCollider>())
+            {
+                Debug.Log("CapsuleCollider already exists on " + parent.name + " – skipping.");
+                continue;
+            }
+
+            // Add Collider to Parent
+            CapsuleCollider trigger = parent.gameObject.AddComponent<CapsuleCollider>();
+            trigger.isTrigger = true;
+            trigger.direction = 1; // Y-Axis
+
+            SphereCollider source = sphere.GetComponent<SphereCollider>();
+            if (source != null)
+            {
+                trigger.radius = source.radius;
+                trigger.height = source.radius * 2f + 0.01f; // very flat
+                trigger.center = sphere.transform.localPosition;
+            }
+            else
+            {
+                trigger.radius = 0.2f;
+                trigger.height = 0.05f;
+                trigger.center = sphere.transform.localPosition;
+                Debug.LogWarning("SphereCollider missing on " + sphere.name);
+            }
+
+            count++;
+        }
+
+        Debug.Log($"[DrumTriggerGenerator] {count} trigger colliders generated.");
+    }
+}
+
+
+```
+
+### Skript for Drum Controls
+
+Use this script to make a drum element (like snare, tom, or cymbal) react to stick collisions and play a sound.
+
+1. Attach this script to every top drum GameObject (e.g. `Snare`, `TomHigh`, `Crash`).
+2. Make sure the object has:
+   - A **Collider** component (set `Is Trigger = true`)
+   - An **AudioSource** component
+3. Tag the VR stick(s) as `"DrumStick"`
+
+What this skript does:
+- Plays a **random AudioClip** from the assigned array when hit by a stick
+- Logs debug messages to help with troubleshooting
+- Supports optional **Test Mode**, so you can trigger sounds via keyboard
+
+```csharp
+using UnityEngine;
+
+public class DrumTrigger : MonoBehaviour
+{
+    public AudioClip[] drumSounds;     
+    private AudioSource audioSource;
+
+    void Start()
+    {
+        audioSource = GetComponent<AudioSource>();
+    }
+
+    void OnTriggerEnter(Collider other)
+    {
+        Debug.Log("Trigger hit by: " + other.name);
+
+        if (!TestModeManager.IsTestMode && other.CompareTag("DrumStick"))
+        {
+            Debug.Log("DrumStick hit: " + name);
+            PlayRandomSound();
+        }
+    }
+
+    void Update()
+        {
+            if (!TestModeManager.IsTestMode) return;
+
+            if (Input.GetKeyDown(KeyCode.Alpha1) && name.Contains("Snare")) PlayRandomSound();
+            if (Input.GetKeyDown(KeyCode.Alpha2) && name.Contains("TomHigh")) PlayRandomSound();
+            if (Input.GetKeyDown(KeyCode.Alpha3) && name.Contains("TomMid")) PlayRandomSound();
+            if (Input.GetKeyDown(KeyCode.Alpha4) && name.Contains("TomLow")) PlayRandomSound();
+
+            if (Input.GetKeyDown(KeyCode.Q) && name.Contains("Crash")) PlayRandomSound();
+            if (Input.GetKeyDown(KeyCode.W) && name.Contains("Cymbal")) PlayRandomSound();
+            if (Input.GetKeyDown(KeyCode.E) && name.Contains("Ride")) PlayRandomSound();
+
+            if (Input.GetKeyDown(KeyCode.A) && name.Contains("HiHatOpen")) PlayRandomSound();
+            if (Input.GetKeyDown(KeyCode.S) && name.Contains("HiHatClosed")) PlayRandomSound();
+            if (Input.GetKeyDown(KeyCode.D) && name.Contains("HiHatPedal")) PlayRandomSound();
+
+            if (Input.GetKeyDown(KeyCode.Space) && name.Contains("Kick")) PlayRandomSound();
+        }
+
+
+    void PlayRandomSound()
+    {
+        if (drumSounds.Length == 0) return;
+        int index = Random.Range(0, drumSounds.Length);
+        audioSource.PlayOneShot(drumSounds[index]);
+    }
+}
+```
+
+Optional, create TestModeManager:
+If `TestModeManager.IsTestMode = true`, you can hit keys to simulate drum hits
+- `1` = Snare
+- `2`–`4` = Toms
+- `Q`, `W`, `E` = Crash, Cymbal, Ride
+- `A`, `S`, `D` = HiHat variants
+- `Space` = Kick
+
+``` csharp
+using UnityEngine;
+
+public class TestModeManager : MonoBehaviour
+{
+    public static bool IsTestMode = false; 
+}
+```
 
 
 
-
-
-
-## Audio
 
 ## Pedals
 
@@ -237,6 +382,11 @@ Copy each path and save the asset.
 
 Create a script that reads the pedal value and triggers the base drum if the axis value passes a threshold. The following example will also create a small menu in unity's inspector to adjust the threshold sensitivity to your liking.
 
+
+## Base Drum
+
+## HiHat
+
 `code text`
 
 
@@ -244,7 +394,6 @@ Create a script that reads the pedal value and triggers the base drum if the axi
 
 
 https://github.com/user-attachments/assets/2cd376ff-c1b6-432d-a69c-72d46995d2e2
-
 
 
 
