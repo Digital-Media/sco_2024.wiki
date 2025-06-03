@@ -602,7 +602,7 @@ public class HiHatPedalTrigger : MonoBehaviour
 
 This script plays a sound when the hi-hat is hit with a `DrumStick`. Depending on the pedal position, it chooses between open and closed sounds, and adjusts loudness based on predefined velocity levels. Currently, the hit velocity is hardcoded. You can extend this to use real velocity data based on stick speed or controller movement in future versions.
 
-* Attach this script to the top cymbal or any GameObject with a trigger collider
+* Attach this script to the top of the hihat
 * Add an AudioSource component (disable Play on Awake)
 * Assign arrays of open and closed sounds (usually three each)
 
@@ -652,6 +652,9 @@ public class HiHatTriggerTop : MonoBehaviour
 
 
 https://github.com/user-attachments/assets/2cd376ff-c1b6-432d-a69c-72d46995d2e2
+
+https://github.com/user-attachments/assets/b1585a4c-e87c-4dc5-a4c5-adfbc3cb5d23
+
 
 
 
